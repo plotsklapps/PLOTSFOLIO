@@ -49,11 +49,13 @@ Future<void> startBatteryMonitoring() async {
 Future<void> _refreshBattery() async {
   try {
     final int level = await _battery.batteryLevel;
-    if (level >= 0 && level <= 100) {
-      sBatteryLevel.value = level;
-    }
     final BatteryState state = await _battery.batteryState;
-    sIsCharging.value = state == BatteryState.charging;
+    // WebKit (all iOS browsers, Safari) & Firefox return 0 / unknown when
+    // the Web Battery API is unavailable; keep the 72% fallback in that case.
+    if (level > 0 && level <= 100) {
+      sBatteryLevel.value = level;
+      sIsCharging.value = state == BatteryState.charging;
+    }
   } on Exception {
     // Keep fallback level gracefully when Battery API is unavailable.
   }
