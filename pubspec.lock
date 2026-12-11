@@ -122,7 +122,7 @@ packages:
     source: hosted
     version: "2.0.0"
   cupertino_ui:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: cupertino_ui
       sha256: "97e193a476a8aae209594f9378dfffe4912ab9a4fe9616a8caacdcb788a8133f"
@@ -421,14 +421,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.8.0"
-  lucide_icons_flutter:
-    dependency: "direct main"
-    description:
-      name: lucide_icons_flutter
-      sha256: "2e334dc01ad910044085cdb9a1b63ca0ef03123cad66aa74a62e28b24ab2c1d2"
-      url: "https://pub.dev"
-    source: hosted
-    version: "4.0.5"
   matcher:
     dependency: transitive
     description:

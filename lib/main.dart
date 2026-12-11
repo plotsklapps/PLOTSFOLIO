@@ -1,43 +1,53 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:plotsfolio/responsive_layout.dart';
-import 'package:plotsfolio/screens/splashscreen/splash_screen.dart';
-import 'package:plotsfolio/screens/splashscreen/splash_sidemenu.dart';
-import 'package:plotsfolio/state/font_signal.dart';
-import 'package:signals/signals_flutter.dart';
+import 'package:plotsfolio/device/device_shell.dart';
+import 'package:plotsfolio/os/apple_os_root.dart';
+import 'package:plotsfolio/os/universal_scroll_configuration.dart';
+import 'package:plotsfolio/state/alkmaar_time.dart';
+import 'package:plotsfolio/state/alkmaar_weather.dart';
 
 Future<void> main() async {
-  // Mandatory.
   WidgetsFlutterBinding.ensureInitialized();
-
-  // When on Android, set the system UI mode to immersive (hides the
-  // status bar). This only happens if the PWA is installed to the
-  // device.
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
 
-  // Let's go.
+  startAlkmaarClock();
+  unawaited(fetchAlkmaarWeather());
+
   runApp(const MainEntry());
 }
 
-class MainEntry extends SignalWidget {
+class MainEntry extends StatelessWidget {
   const MainEntry({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Plotsfolio',
-
-      // Use the font from the sFont signal. In a later stadium, the portfolio
-      // visitor will be able to change the font.
-      theme: ThemeData(fontFamily: sFont.value),
-
-      // Use the responsive layout to display the splash screen. Every
-      // ResponsiveLayout needs a screen and screens larger than 840 pixels
-      // will also show the side menu.
-      home: const ResponsiveLayout(
-        screen: SplashScreen(),
-        sideMenu: SplashScreenSideMenu(),
+      title: 'Jeremy Huchshorn · plotsklapps',
+      scrollBehavior: const UniversalScrollBehavior(),
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF050609),
+        fontFamilyFallback: const <String>[
+          '-apple-system',
+          'SF Pro Display',
+          'SF Pro Text',
+          'BlinkMacSystemFont',
+          'Helvetica Neue',
+          'sans-serif',
+        ],
+      ),
+      home: UniversalScrollConfiguration(
+        child: Scaffold(
+          backgroundColor: const Color(0xFF050609),
+          body: DeviceShell(
+            builder: (BuildContext context, DeviceFormFactor formFactor) {
+              return AppleOsRoot(formFactor: formFactor);
+            },
+          ),
+        ),
       ),
     );
   }
