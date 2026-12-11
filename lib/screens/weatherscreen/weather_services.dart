@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/state/weather_signals.dart';
 
 // Determine the current position of the device.
@@ -20,7 +20,7 @@ Future<Position> determinePosition() async {
     // Location services are not enabled don't continue
     // accessing the position and request users of the
     // App to enable the location services.
-    return Future<Position>.error('Location services are disabled.');
+    return await Future<Position>.error('Location services are disabled.');
   }
 
   permission = await Geolocator.checkPermission();
@@ -32,13 +32,13 @@ Future<Position> determinePosition() async {
       // Android's shouldShowRequestPermissionRationale
       // returned true. According to Android guidelines
       // your App should show an explanatory UI now.
-      return Future<Position>.error('Location permissions are denied');
+      return await Future<Position>.error('Location permissions are denied');
     }
   }
 
   if (permission == LocationPermission.deniedForever) {
     // Permissions are denied forever, handle appropriately.
-    return Future<Position>.error(
+    return await Future<Position>.error(
       '''
 Location permissions are permanently denied, we cannot request permissions.''',
     );
@@ -46,7 +46,7 @@ Location permissions are permanently denied, we cannot request permissions.''',
 
   // When we reach here, permissions are granted and we can
   // continue accessing the position of the device.
-  return Geolocator.getCurrentPosition(
+  return await Geolocator.getCurrentPosition(
     locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
   );
 }

@@ -1,14 +1,14 @@
 // Ignoring because of dynamic calls in the weather services.
 // ignore_for_file: avoid_dynamic_calls
 
-import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/screens/weatherscreen/weather_services.dart';
 import 'package:plotsfolio/state/weather_signals.dart';
 import 'package:plotsfolio/utils/utils.dart';
 import 'package:signals/signals_flutter.dart';
 
-class WeatherScreen extends StatefulWidget {
+class WeatherScreen extends SignalStatefulWidget {
   const WeatherScreen({
     super.key,
     this.locationWeather,
@@ -82,7 +82,7 @@ class WeatherScreenState extends State<WeatherScreen> {
                 Icon(
                   // The icon shown is based on the condition provided by the
                   // weatherModel.
-                  sWeatherIcon.watch(context),
+                  sWeatherIcon.value,
                   size: 300,
                   color: Utils.flame,
                 ),
@@ -171,7 +171,7 @@ class WeatherScreenState extends State<WeatherScreen> {
                       children: <Widget>[
                         Text(
                           // Directly display the contents of the provider.
-                          '${sWeatherTemp.watch(context).toStringAsFixed(1)}°C',
+                          '${sWeatherTemp.value.toStringAsFixed(1)}°C',
                           style: const TextStyle(
                             fontSize: 80,
                             fontWeight: FontWeight.bold,
@@ -182,12 +182,12 @@ class WeatherScreenState extends State<WeatherScreen> {
                     ),
                     Text(
                       // Directly display the contents of the provider.
-                      '''Current minimum: ${sWeatherTempMin.watch(context).toStringAsFixed(1)} °C''',
+                      '''Current minimum: ${sWeatherTempMin.value.toStringAsFixed(1)} °C''',
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     Text(
                       // Directly display the contents of the provider.
-                      '''Current maximum: ${sWeatherTempMax.watch(context).toStringAsFixed(1)} °C''',
+                      '''Current maximum: ${sWeatherTempMax.value.toStringAsFixed(1)} °C''',
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],
@@ -199,7 +199,7 @@ class WeatherScreenState extends State<WeatherScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
                   // Directly display the contents of the provider.
-                  sWeatherCityName.watch(context),
+                  sWeatherCityName.value,
                   style: const TextStyle(
                     fontSize: 36,
                   ),

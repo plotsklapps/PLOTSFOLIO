@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/responsive_layout.dart';
 import 'package:plotsfolio/screens/splashscreen/splash_screen.dart';
 import 'package:plotsfolio/screens/splashscreen/splash_sidemenu.dart';
@@ -19,7 +19,7 @@ Future<void> main() async {
   runApp(const MainEntry());
 }
 
-class MainEntry extends StatelessWidget {
+class MainEntry extends SignalWidget {
   const MainEntry({super.key});
 
   @override
@@ -30,7 +30,7 @@ class MainEntry extends StatelessWidget {
 
       // Use the font from the sFont signal. In a later stadium, the portfolio
       // visitor will be able to change the font.
-      theme: ThemeData(fontFamily: sFont.watch(context)),
+      theme: ThemeData(fontFamily: sFont.value),
 
       // Use the responsive layout to display the splash screen. Every
       // ResponsiveLayout needs a screen and screens larger than 840 pixels

@@ -1,8 +1,8 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/responsive_layout.dart';
 import 'package:plotsfolio/screens/homescreen/home_screen.dart';
 import 'package:plotsfolio/screens/homescreen/home_sidemenu.dart';
@@ -18,7 +18,7 @@ import 'package:signals/signals_flutter.dart';
 // Lastly, it has two FAB's, one to go to the next page and one to skip the
 // onboarding and go to the HomeScreen.
 
-class WelcomeScreen extends StatelessWidget {
+class WelcomeScreen extends SignalWidget {
   const WelcomeScreen({super.key});
 
   @override
@@ -44,7 +44,7 @@ class WelcomeScreen extends StatelessWidget {
               ),
               child: PageView.builder(
                 physics: const BouncingScrollPhysics(),
-                controller: sPageController.watch(context),
+                controller: sPageController.value,
                 onPageChanged: (int newPage) {
                   sCurrentPage.value = newPage;
                 },
@@ -105,20 +105,20 @@ class WelcomeScreen extends StatelessWidget {
                   // screen states.
                   PageIndicator(
                     pageIndex: 0,
-                    pageController: sPageController.watch(context),
-                    currentPage: sCurrentPage.watch(context),
+                    pageController: sPageController.value,
+                    currentPage: sCurrentPage.value,
                   ),
                   const SizedBox(width: 8),
                   PageIndicator(
                     pageIndex: 1,
-                    pageController: sPageController.watch(context),
-                    currentPage: sCurrentPage.watch(context),
+                    pageController: sPageController.value,
+                    currentPage: sCurrentPage.value,
                   ),
                   const SizedBox(width: 8),
                   PageIndicator(
                     pageIndex: 2,
-                    pageController: sPageController.watch(context),
-                    currentPage: sCurrentPage.watch(context),
+                    pageController: sPageController.value,
+                    currentPage: sCurrentPage.value,
                   ),
                 ],
               ),
@@ -128,7 +128,7 @@ class WelcomeScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          if (sCurrentPage.watch(context) == 2) {
+          if (sCurrentPage.value == 2) {
             Navigator.push(
               context,
               MaterialPageRoute<void>(
@@ -141,20 +141,19 @@ class WelcomeScreen extends StatelessWidget {
               ),
             );
           } else {
-            sPageController.watch(context).nextPage(
-                  duration: 400.ms,
-                  curve: Curves.easeInOut,
-                );
+            sPageController.value.nextPage(
+              duration: 400.ms,
+              curve: Curves.easeInOut,
+            );
           }
         },
         backgroundColor:
-            sCurrentPage.watch(context) == 2 ? Utils.flame : Utils.gunMetal,
+            sCurrentPage.value == 2 ? Utils.flame : Utils.gunMetal,
         child: Icon(
-          sCurrentPage.watch(context) == 2
+          sCurrentPage.value == 2
               ? LucideIcons.chevronsRight
               : LucideIcons.chevronRight,
-          color:
-              sCurrentPage.watch(context) == 2 ? Utils.gunMetal : Utils.flame,
+          color: sCurrentPage.value == 2 ? Utils.gunMetal : Utils.flame,
         ),
       ),
     );

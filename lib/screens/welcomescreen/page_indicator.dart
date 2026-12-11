@@ -1,7 +1,7 @@
 // The PageIndicator is a small circle that shows the current page of the
 // PageView. It is triggered by a swipe or by tapping the indicator.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/utils/utils.dart';
 
 class PageIndicator extends StatelessWidget {

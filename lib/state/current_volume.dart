@@ -5,6 +5,8 @@ import 'package:signals/signals_flutter.dart';
 // the colors of the app.
 final Signal<double> sCurrentVolume = signal<double>(
   24,
-  debugLabel: 'sCurrentVolume',
-  autoDispose: true,
+  options: const SignalOptions<double>(
+    name: 'sCurrentVolume',
+    autoDispose: true,
+  ),
 );

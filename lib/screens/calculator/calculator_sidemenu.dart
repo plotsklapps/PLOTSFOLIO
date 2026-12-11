@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/utils/utils.dart';
 import 'package:url_launcher/link.dart';
 
@@ -58,7 +58,7 @@ class CalculatorSideMenu extends StatelessWidget {
                     uri: Uri.parse(
                       'https://github.com/plotsklapps/plotsfolio/blob/master/lib/screens/calculator/calculator_screen.dart',
                     ),
-                    builder: (BuildContext context, followLink) {
+                    builder: (BuildContext context, FollowLink? followLink) {
                       return TextButton(
                         onPressed: followLink,
                         child: const Text('Calculator respository on Github'),

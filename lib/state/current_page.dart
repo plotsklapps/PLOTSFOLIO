@@ -4,6 +4,8 @@ import 'package:signals/signals_flutter.dart';
 // to determine if the FAB should go to the next page or to the HomeScreen.
 final Signal<int> sCurrentPage = signal<int>(
   0,
-  debugLabel: 'sCurrentPage',
-  autoDispose: true,
+  options: const SignalOptions<int>(
+    name: 'sCurrentPage',
+    autoDispose: true,
+  ),
 );

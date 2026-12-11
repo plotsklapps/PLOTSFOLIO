@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/responsive_layout.dart';
 import 'package:plotsfolio/screens/welcomescreen/welcome_screen.dart';
 import 'package:plotsfolio/screens/welcomescreen/welcome_sidemenu.dart';

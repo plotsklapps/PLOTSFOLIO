@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:math_expressions/math_expressions.dart';
 import 'package:plotsfolio/screens/calculator/calculator_sidemenu.dart';
 import 'package:plotsfolio/state/sidemenu_open.dart';
 import 'package:plotsfolio/utils/utils.dart';
 import 'package:signals/signals_flutter.dart';
 
-class CalculatorScreen extends StatefulWidget {
+class CalculatorScreen extends SignalStatefulWidget {
   const CalculatorScreen({super.key});
 
   @override
@@ -48,7 +48,7 @@ class CalculatorScreenState extends State<CalculatorScreen> {
       final GrammarParser parser = GrammarParser();
       final Expression exp = parser.parse(expression);
       final ContextModel contextModel = ContextModel();
-      final dynamic eval = exp.evaluate(EvaluationType.REAL, contextModel);
+      final num eval = RealEvaluator(contextModel).evaluate(exp);
 
       // Store the evaluated result in the _result String variable.
       _result = eval.toString();
@@ -76,7 +76,7 @@ class CalculatorScreenState extends State<CalculatorScreen> {
         ),
         actions: <Widget>[
           // Check the screensize to determine whether to show the info icon.
-          if (sSideMenu.watch(context))
+          if (sSideMenu.value)
             const SizedBox.shrink()
           else
             Padding(

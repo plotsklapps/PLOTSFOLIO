@@ -1,8 +1,7 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/state/expansiontile_controller.dart';
-import 'package:signals/signals_flutter.dart';
 
 class HomeScreenBackground extends StatelessWidget {
   const HomeScreenBackground({super.key});
@@ -25,14 +24,14 @@ class HomeScreenBackground extends StatelessWidget {
         child: GestureDetector(
           onTap: () {
             // Collapse the 'notification bar' only when it's expanded.
-            if (sExpansionTileController.watch(context).isExpanded) {
-              sExpansionTileController.watch(context).collapse();
+            if (sExpansionTileController.value.isExpanded) {
+              sExpansionTileController.value.collapse();
             }
           },
           onVerticalDragDown: (DragDownDetails details) {
             // Expand the 'notification bar' only when it's collapsed.
-            if (!sExpansionTileController.watch(context).isExpanded) {
-              sExpansionTileController.watch(context).expand();
+            if (!sExpansionTileController.value.isExpanded) {
+              sExpansionTileController.value.expand();
             }
           },
           child: Padding(

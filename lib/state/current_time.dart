@@ -7,6 +7,8 @@ final Computed<String> sCurrentTime = computed<String>(
     final String formattedTime = DateFormat('HH:mm').format(dateTimeNow);
     return formattedTime;
   },
-  debugLabel: 'sCurrentTime',
-  autoDispose: true,
+  options: const ComputedOptions<String>(
+    name: 'sCurrentTime',
+    autoDispose: true,
+  ),
 );

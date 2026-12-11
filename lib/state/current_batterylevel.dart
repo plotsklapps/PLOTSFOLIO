@@ -8,8 +8,10 @@ final Battery _battery = Battery();
 // Create a Signal that will hold the current battery level.
 final Signal<String> sBatteryLevel = Signal<String>(
   '85%',
-  debugLabel: 'cBatteryLevel',
-  autoDispose: true,
+  options: const SignalOptions<String>(
+    name: 'cBatteryLevel',
+    autoDispose: true,
+  ),
 );
 
 // This function will update the sBatteryLevel Signal with the current

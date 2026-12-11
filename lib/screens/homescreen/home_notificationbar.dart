@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/state/current_batterylevel.dart';
 import 'package:plotsfolio/state/current_time.dart';
 import 'package:plotsfolio/state/current_volume.dart';
@@ -7,7 +7,7 @@ import 'package:plotsfolio/state/expansiontile_controller.dart';
 import 'package:plotsfolio/utils/utils.dart';
 import 'package:signals/signals_flutter.dart';
 
-class HomeScreenNotificationBar extends StatelessWidget {
+class HomeScreenNotificationBar extends SignalWidget {
   const HomeScreenNotificationBar({
     super.key,
   });
@@ -19,7 +19,7 @@ class HomeScreenNotificationBar extends StatelessWidget {
       child: ListTileTheme(
         contentPadding: EdgeInsets.zero,
         child: ExpansionTile(
-          controller: sExpansionTileController.watch(context),
+          controller: sExpansionTileController.value,
           tilePadding: const EdgeInsets.symmetric(horizontal: 8),
           leading: const NotificationBarSmallTime(),
           title: const NotificationBarIconRowLeft(),
@@ -123,7 +123,7 @@ class NotificationBarIconRowLeft extends StatelessWidget {
   }
 }
 
-class NotificationBarIconRowRight extends StatelessWidget {
+class NotificationBarIconRowRight extends SignalWidget {
   const NotificationBarIconRowRight({
     super.key,
   });
@@ -145,14 +145,14 @@ class NotificationBarIconRowRight extends StatelessWidget {
         ),
         const SizedBox(width: 4),
         Text(
-          sBatteryLevel.watch(context),
+          sBatteryLevel.value,
           style: const TextStyle(
             fontSize: 20,
             color: Utils.gunMetal,
           ),
         ),
         const SizedBox(width: 4),
-        if (sBatteryLevel.watch(context) == '100%')
+        if (sBatteryLevel.value == '100%')
           const Icon(LucideIcons.batteryFull)
         else
           const Icon(
@@ -165,13 +165,13 @@ class NotificationBarIconRowRight extends StatelessWidget {
   }
 }
 
-class NotificationBarSmallTime extends StatelessWidget {
+class NotificationBarSmallTime extends SignalWidget {
   const NotificationBarSmallTime({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      sCurrentTime.watch(context),
+      sCurrentTime.value,
       style: const TextStyle(
         fontSize: 20,
         color: Utils.gunMetal,
@@ -267,7 +267,7 @@ class NotificationBarLargeToggleRow extends StatelessWidget {
   }
 }
 
-class NotificationBarLargeVolumeSlider extends StatelessWidget {
+class NotificationBarLargeVolumeSlider extends SignalWidget {
   const NotificationBarLargeVolumeSlider({
     super.key,
   });
@@ -275,13 +275,13 @@ class NotificationBarLargeVolumeSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Slider(
-      value: sCurrentVolume.watch(context),
+      value: sCurrentVolume.value,
       max: 100,
       divisions: 25,
       onChanged: (double value) {
         sCurrentVolume.value = value;
       },
-      label: sCurrentVolume.watch(context).round().toString(),
+      label: sCurrentVolume.value.round().toString(),
       activeColor: Utils.flame,
       inactiveColor: Utils.gunMetal,
     );

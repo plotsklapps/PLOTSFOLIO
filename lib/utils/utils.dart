@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 // Big fat dumpclass to store all the constants and utility functions.
@@ -78,7 +78,8 @@ class Utils {
 
   // Dadjokes constants.
   static final Uri dadjokesURL = Uri.parse(
-      'https://github.com/plotsklapps/plotsfolio/blob/master/lib/screens/dadjokes/dadjokes_screen.dart',);
+    'https://github.com/plotsklapps/plotsfolio/blob/master/lib/screens/dadjokes/dadjokes_screen.dart',
+  );
 
   static Future<void> launchDadjokesURL() async {
     if (!await launchUrl(Utils.dadjokesURL)) {

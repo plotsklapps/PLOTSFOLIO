@@ -4,10 +4,10 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:http/http.dart' as http;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/screens/dadjokes/dadjokes_sidemenu.dart';
 import 'package:plotsfolio/state/sidemenu_open.dart';
 import 'package:plotsfolio/utils/utils.dart';
@@ -28,7 +28,7 @@ final Signal<String> sJokeType = signal<String>('');
 final Signal<bool> sIsPunchlineVisible = signal<bool>(false);
 
 // Screen for displaying dad jokes
-class DadJokesScreen extends StatefulWidget {
+class DadJokesScreen extends SignalStatefulWidget {
   const DadJokesScreen({super.key});
 
   @override
@@ -111,7 +111,7 @@ class DadJokesScreenState extends State<DadJokesScreen> {
         ),
         actions: <Widget>[
           // Check the screensize to determine whether to show the info icon.
-          if (sSideMenu.watch(context))
+          if (sSideMenu.value)
             const SizedBox()
           else
             Padding(
@@ -157,13 +157,13 @@ class DadJokesScreenState extends State<DadJokesScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Text(
-                      sJokeSetup.watch(context),
+                      sJokeSetup.value,
                       textAlign: TextAlign.center,
                     ),
                   ),
                 ),
                 Text(
-                  sJokeType.watch(context),
+                  sJokeType.value,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 20),
@@ -196,13 +196,13 @@ class DadJokesScreenState extends State<DadJokesScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          sIsPunchlineVisible.watch(context)
+          sIsPunchlineVisible.value
               ? unawaited(fetchJoke())
               : showPunchline();
         },
         tooltip:
             sIsPunchlineVisible.value ? 'Get another joke' : 'Show punchline',
-        child: sIsPunchlineVisible.watch(context)
+        child: sIsPunchlineVisible.value
             ? const Icon(LucideIcons.refreshCcw)
             : const Icon(LucideIcons.eye),
       ),
