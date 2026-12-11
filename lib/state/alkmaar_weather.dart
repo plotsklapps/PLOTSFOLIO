@@ -112,22 +112,22 @@ int _asInt(Object? value, int fallback) {
 }
 
 (String, IconData) _describeWmoCode(int code, double windSpeedKmh) {
-  if (code == 0) return ('Helder', CupertinoIcons.sun_max_fill);
+  if (code == 0) return ('Clear', CupertinoIcons.sun_max_fill);
   if (code == 1 || code == 2) {
-    return ('Licht bewolkt', CupertinoIcons.cloud_sun_fill);
+    return ('Partly Cloudy', CupertinoIcons.cloud_sun_fill);
   }
   if (code == 3) {
-    if (windSpeedKmh >= 20) return ('Wind', CupertinoIcons.wind);
-    return ('Bewolkt', CupertinoIcons.cloud_fill);
+    if (windSpeedKmh >= 20) return ('Windy', CupertinoIcons.wind);
+    return ('Cloudy', CupertinoIcons.cloud_fill);
   }
-  if (code == 45 || code == 48) return ('Mist', CupertinoIcons.cloud_fog_fill);
+  if (code == 45 || code == 48) return ('Fog', CupertinoIcons.cloud_fog_fill);
   if (code >= 51 && code <= 67) {
-    return ('Regen', CupertinoIcons.cloud_rain_fill);
+    return ('Rain', CupertinoIcons.cloud_rain_fill);
   }
-  if (code >= 71 && code <= 77) return ('Sneeuw', CupertinoIcons.snow);
+  if (code >= 71 && code <= 77) return ('Snow', CupertinoIcons.snow);
   if (code >= 80 && code <= 82) {
-    return ('Buien', CupertinoIcons.cloud_heavyrain_fill);
+    return ('Showers', CupertinoIcons.cloud_heavyrain_fill);
   }
-  if (code >= 95) return ('Onweer', CupertinoIcons.cloud_bolt_rain_fill);
-  return ('Wind', CupertinoIcons.wind);
+  if (code >= 95) return ('Thunderstorm', CupertinoIcons.cloud_bolt_rain_fill);
+  return ('Windy', CupertinoIcons.wind);
 }

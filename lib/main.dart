@@ -7,6 +7,7 @@ import 'package:plotsfolio/os/apple_os_root.dart';
 import 'package:plotsfolio/os/universal_scroll_configuration.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
 import 'package:plotsfolio/state/alkmaar_weather.dart';
+import 'package:plotsfolio/state/battery_state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,6 +15,7 @@ Future<void> main() async {
 
   startAlkmaarClock();
   unawaited(fetchAlkmaarWeather());
+  unawaited(startBatteryMonitoring());
 
   runApp(const MainEntry());
 }

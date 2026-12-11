@@ -42,73 +42,73 @@ void startAlkmaarClock() {
   });
 }
 
-/// Formats `HH:mm` using 24-hour Dutch notation (e.g. `16:36`).
+/// Formats `HH:mm` using 24-hour notation (e.g. `16:36`).
 String formatAlkmaarHm(DateTime dt) {
   final String h = dt.hour.toString().padLeft(2, '0');
   final String m = dt.minute.toString().padLeft(2, '0');
   return '$h:$m';
 }
 
-const List<String> _dutchWeekdays = <String>[
-  'Maandag',
-  'Dinsdag',
-  'Woensdag',
-  'Donderdag',
-  'Vrijdag',
-  'Zaterdag',
-  'Zondag',
+const List<String> _weekdays = <String>[
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
 ];
 
-const List<String> _dutchWeekdaysShort = <String>[
-  'ma',
-  'di',
-  'wo',
-  'do',
-  'vr',
-  'za',
-  'zo',
+const List<String> _weekdaysShort = <String>[
+  'Mon',
+  'Tue',
+  'Wed',
+  'Thu',
+  'Fri',
+  'Sat',
+  'Sun',
 ];
 
-const List<String> _dutchMonths = <String>[
-  'januari',
-  'februari',
-  'maart',
-  'april',
-  'mei',
-  'juni',
-  'juli',
-  'augustus',
-  'september',
-  'oktober',
-  'november',
-  'december',
+const List<String> _months = <String>[
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
-const List<String> _dutchMonthsShort = <String>[
-  'jan',
-  'feb',
-  'mrt',
-  'apr',
-  'mei',
-  'jun',
-  'jul',
-  'aug',
-  'sep',
-  'okt',
-  'nov',
-  'dec',
+const List<String> _monthsShort = <String>[
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
 ];
 
-/// Full Dutch weekday name (e.g. `Vrijdag`).
-String dutchWeekday(DateTime dt) => _dutchWeekdays[dt.weekday - 1];
+/// Full English weekday name (e.g. `Friday`).
+String alkmaarWeekday(DateTime dt) => _weekdays[dt.weekday - 1];
 
-/// Lock screen Dutch date header (e.g. `Vrijdag 11 december`).
-String dutchFullDate(DateTime dt) {
-  return '${dutchWeekday(dt)} ${dt.day} ${_dutchMonths[dt.month - 1]}';
+/// Lock screen & Calendar English date header (e.g. `Friday, December 11`).
+String alkmaarFullDate(DateTime dt) {
+  return '${alkmaarWeekday(dt)}, ${_months[dt.month - 1]} ${dt.day}';
 }
 
-/// Compact iPadOS status bar date (e.g. `vr 11 dec`).
-String dutchShortDate(DateTime dt) {
-  return '${_dutchWeekdaysShort[dt.weekday - 1]} '
-      '${dt.day} ${_dutchMonthsShort[dt.month - 1]}';
+/// Compact iPadOS status bar date (e.g. `Fri Dec 11`).
+String alkmaarShortDate(DateTime dt) {
+  return '${_weekdaysShort[dt.weekday - 1]} '
+      '${_monthsShort[dt.month - 1]} ${dt.day}';
 }

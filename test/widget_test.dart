@@ -27,7 +27,7 @@ void main() {
     await tester.tap(find.text('Swipe up or tap to unlock'));
     await tester.pumpAndSettle();
 
-    expect(find.text('plotsklapps.nl'), findsOneWidget);
+    expect(find.text('plotsklapps.dev'), findsOneWidget);
     expect(find.text('github.com/plotsklapps'), findsOneWidget);
     expect(find.text('Alkmaar'), findsOneWidget);
     expect(find.text('GYMPLY'), findsOneWidget);
@@ -51,8 +51,9 @@ void main() {
     // Tap AMS Clock widget to open the iOS Alarms & Timers app.
     await tester.tap(find.bySemanticsLabel('AMS Clock'));
     await tester.pumpAndSettle();
+    expect(find.text('08:30'), findsOneWidget);
     expect(find.text('GYM time with GYMPLY, Mon, Wed, Fri'), findsOneWidget);
-    expect(find.text('Meeting Tim for TRDLtool, Weekdays'), findsOneWidget);
+    expect(find.text('Meeting Timo for TRDLtool, Weekdays'), findsOneWidget);
 
     // Switch to Timers tab and verify the silent timer UI.
     await tester.tap(find.text('Timers'));
@@ -72,5 +73,38 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
 
     expect(find.text("Jeremy's iPad mini · Alkmaar, NL"), findsOneWidget);
+  });
+
+  testWidgets('Swipe up unlock resets drag offset when re-locking', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(430, 932);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const MainEntry());
+    await tester.pump(const Duration(milliseconds: 200));
+
+    final double initialPillY =
+        tester.getTopLeft(find.text("Jeremy's iPhone Air · Alkmaar, NL")).dy;
+
+    // Swipe up from the middle to unlock.
+    await tester.fling(
+      find.text("Jeremy's iPhone Air · Alkmaar, NL"),
+      const Offset(0, -180),
+      800,
+    );
+    await tester.pumpAndSettle();
+    expect(sIsLocked.value, isFalse);
+
+    // Re-lock and verify Lock Screen returns to exact original Y position.
+    sIsLocked.value = true;
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+
+    final double relockedPillY =
+        tester.getTopLeft(find.text("Jeremy's iPhone Air · Alkmaar, NL")).dy;
+    expect(relockedPillY, closeTo(initialPillY, 0.5));
   });
 }

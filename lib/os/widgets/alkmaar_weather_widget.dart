@@ -89,7 +89,7 @@ class AlkmaarWeatherWidget extends SignalWidget {
                 ),
               ),
               Text(
-                'Max:$maxT° Min:$minT°',
+                'H:$maxT° L:$minT°',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(

@@ -156,7 +156,7 @@ final Signal<List<ClockAlarm>> sAlarms = signal<List<ClockAlarm>>(
     ),
     ClockAlarm(
       id: 'gymply',
-      hour: 9,
+      hour: 8,
       minute: 30,
       label: 'GYM time with GYMPLY',
       repeatLabel: 'Mon, Wed, Fri',
@@ -166,7 +166,7 @@ final Signal<List<ClockAlarm>> sAlarms = signal<List<ClockAlarm>>(
       id: 'trdltool',
       hour: 13,
       minute: 0,
-      label: 'Meeting Tim for TRDLtool',
+      label: 'Meeting Timo for TRDLtool',
       repeatLabel: 'Weekdays',
       enabled: true,
     ),

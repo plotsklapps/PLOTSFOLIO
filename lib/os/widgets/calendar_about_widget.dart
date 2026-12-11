@@ -35,7 +35,7 @@ class CalendarAboutWidget extends SignalWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      dutchWeekday(now),
+                      alkmaarWeekday(now),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -96,7 +96,7 @@ class CalendarAboutWidget extends SignalWidget {
                     _CalendarEventRow(
                       accent: Color(0xFF30D158),
                       tag: 'WEB',
-                      title: 'plotsklapps.nl',
+                      title: 'plotsklapps.dev',
                       subtitle: 'Portfolio & web apps',
                     ),
                     _CalendarEventRow(

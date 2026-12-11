@@ -40,7 +40,7 @@ class IosAboutCalendarApp extends SignalWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    dutchFullDate(now).toUpperCase(),
+                    alkmaarFullDate(now).toUpperCase(),
                     style: const TextStyle(
                       color: Color(0xFF479EFF),
                       fontSize: 12,
@@ -77,7 +77,7 @@ class IosAboutCalendarApp extends SignalWidget {
                   const _InfoRowCard(
                     accent: Color(0xFF30D158),
                     label: 'WEBSITE',
-                    value: 'plotsklapps.nl',
+                    value: 'plotsklapps.dev',
                     detail: 'Interactive iOS/iPadOS Flutter Web portfolio',
                   ),
                   const SizedBox(height: 10),
@@ -415,7 +415,7 @@ class IosAlkmaarWeatherApp extends SignalWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Max:$maxT°   Min:$minT°',
+                        'H:$maxT°   L:$minT°',
                         style: const TextStyle(
                           color: Color(0xE6FFFFFF),
                           fontSize: 16,
@@ -441,7 +441,7 @@ class IosAlkmaarWeatherApp extends SignalWidget {
                             const _WeatherStat(
                               icon: CupertinoIcons.map_pin_ellipse,
                               label: 'Region',
-                              value: 'Noord-Holland',
+                              value: 'North Holland',
                             ),
                             _WeatherStat(
                               icon: CupertinoIcons.dot_radiowaves_left_right,

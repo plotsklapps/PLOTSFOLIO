@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
+import 'package:plotsfolio/state/battery_state.dart';
 import 'package:plotsfolio/state/os_state.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -18,6 +19,8 @@ class AppleStatusBar extends SignalWidget {
     final DateTime now = sAlkmaarTime.value;
     final bool isLocked = sIsLocked.value;
     final ActiveOsApp activeApp = sActiveApp.value;
+    final int batteryLevel = sBatteryLevel.value;
+    final bool isCharging = sIsCharging.value;
     final String timeText = formatAlkmaarHm(now);
 
     if (isIpad) {
@@ -36,7 +39,7 @@ class AppleStatusBar extends SignalWidget {
             ),
             const SizedBox(width: 8),
             Text(
-              dutchShortDate(now),
+              alkmaarShortDate(now),
               style: const TextStyle(
                 color: Color(0xE6FFFFFF),
                 fontSize: 13.5,
@@ -60,9 +63,9 @@ class AppleStatusBar extends SignalWidget {
             const SizedBox(width: 12),
             const _WifiGlyph(size: 15),
             const SizedBox(width: 8),
-            const Text(
-              '72%',
-              style: TextStyle(
+            Text(
+              '$batteryLevel%',
+              style: const TextStyle(
                 color: Color(0xFFFFFFFF),
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
@@ -70,7 +73,11 @@ class AppleStatusBar extends SignalWidget {
               ),
             ),
             const SizedBox(width: 5),
-            const _BatteryPill(level: 72, showNumberInside: false),
+            _BatteryPill(
+              level: batteryLevel,
+              isCharging: isCharging,
+              showNumberInside: false,
+            ),
           ],
         ),
       );
@@ -107,7 +114,11 @@ class AppleStatusBar extends SignalWidget {
                 const SizedBox(width: 6),
                 const _WifiGlyph(size: 15),
                 const SizedBox(width: 6),
-                const _BatteryPill(level: 72, showNumberInside: true),
+                _BatteryPill(
+                  level: batteryLevel,
+                  isCharging: isCharging,
+                  showNumberInside: true,
+                ),
               ],
             ),
             // Centered iPhone Air Dynamic Island capsule.
@@ -314,20 +325,32 @@ class _WifiGlyph extends StatelessWidget {
 class _BatteryPill extends StatelessWidget {
   const _BatteryPill({
     required this.level,
+    required this.isCharging,
     required this.showNumberInside,
   });
 
   final int level;
+  final bool isCharging;
   final bool showNumberInside;
 
   @override
   Widget build(BuildContext context) {
+    final Color fillColor = isCharging
+        ? const Color(0xFF30D158)
+        : level <= 20
+            ? const Color(0xFFFF453A)
+            : const Color(0xFFFFFFFF);
+    final Color textColor =
+        isCharging || level <= 20
+            ? const Color(0xFFFFFFFF)
+            : const Color(0xFF0A0C12);
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Container(
-          width: 26,
-          height: 13,
+          width: 28,
+          height: 13.5,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
             border: Border.all(
@@ -342,18 +365,18 @@ class _BatteryPill extends StatelessWidget {
               FractionallySizedBox(
                 widthFactor: (level / 100).clamp(0.15, 1),
                 heightFactor: 1,
-                child: const ColoredBox(color: Color(0xFFFFFFFF)),
+                child: ColoredBox(color: fillColor),
               ),
               if (showNumberInside)
                 Center(
                   child: Text(
                     '$level',
-                    style: const TextStyle(
-                      color: Color(0xFF0A0C12),
-                      fontSize: 9.5,
+                    style: TextStyle(
+                      color: textColor,
+                      fontSize: level == 100 ? 8.5 : 9.5,
                       fontWeight: FontWeight.w800,
                       height: 1,
-                      fontFeatures: <FontFeature>[
+                      fontFeatures: const <FontFeature>[
                         FontFeature.tabularFigures(),
                       ],
                     ),

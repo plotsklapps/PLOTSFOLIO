@@ -71,7 +71,7 @@ class _IosMessagesAppState extends State<IosMessagesApp> {
 
     final Uri mailUri = Uri(
       scheme: 'mailto',
-      path: 'hello@plotsklapps.nl',
+      path: 'hello@plotsklapps.dev',
       queryParameters: <String, String>{
         'subject': 'Message via Plotsfolio',
         'body': body,
