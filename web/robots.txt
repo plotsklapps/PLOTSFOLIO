@@ -1,0 +1,36 @@
+# Robots policy for https://plotsklapps.dev
+# Traditional search engines and AI crawlers are welcome to index this portfolio.
+
+User-agent: *
+Allow: /
+
+# Explicitly welcome major AI search & assistant crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://plotsklapps.dev/sitemap.xml
+
+# AI-friendly portfolio summaries (llmstxt.org standard)
+# https://plotsklapps.dev/llms.txt
+# https://plotsklapps.dev/llms-full.txt

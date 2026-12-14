@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:plotsfolio/os/apple_palette.dart';
+import 'package:plotsfolio/state/analytics.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Single source of truth for external profile and social links.
@@ -9,8 +10,12 @@ abstract final class PortfolioLinks {
   static final Uri github = Uri.parse('https://github.com/plotsklapps');
   static final Uri instagram = Uri.parse('https://instagram.com/gymply.app');
 
-  /// Opens [uri] in an external browser tab/app without blocking the caller.
+  /// Opens [uri] in an external browser tab/app and logs the click event.
   static Future<void> open(Uri uri) async {
+    trackEvent(
+      'external_link_click',
+      <String, Object>{'url': uri.toString()},
+    );
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 }

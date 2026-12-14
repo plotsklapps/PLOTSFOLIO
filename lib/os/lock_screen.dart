@@ -9,6 +9,7 @@ import 'package:plotsfolio/os/tap_target.dart';
 import 'package:plotsfolio/os/widgets/ios_lock_clock.dart';
 import 'package:plotsfolio/os/widgets/ios_lock_icons.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
+import 'package:plotsfolio/state/analytics.dart';
 import 'package:signals/signals_flutter.dart';
 
 /// Shared `motor` track for the gentle ping-pong upward chevron pulse on the
@@ -69,11 +70,16 @@ class _AppleLockScreenState extends State<AppleLockScreen> {
     });
   }
 
+  void _triggerUnlock(String method) {
+    trackEvent('device_unlock', <String, Object>{'method': method});
+    widget.onUnlock();
+  }
+
   void _handleVerticalDragEnd(DragEndDetails details) {
     final double velocity = details.primaryVelocity ?? 0;
     if (_dragOffsetY < -85 || velocity < -260) {
       _isDragging = false;
-      widget.onUnlock();
+      _triggerUnlock('swipe');
     } else {
       setState(() {
         _isDragging = false;
@@ -92,7 +98,7 @@ class _AppleLockScreenState extends State<AppleLockScreen> {
   void _handlePointerSignal(PointerSignalEvent event) {
     if (!widget.isActive) return;
     if (event is PointerScrollEvent && event.scrollDelta.dy.abs() > 35) {
-      widget.onUnlock();
+      _triggerUnlock('scroll');
     }
   }
 
@@ -215,7 +221,7 @@ class _AppleLockScreenState extends State<AppleLockScreen> {
                         title: 'Jeremy Huchshorn',
                         body: "You're peeking into my $deviceLabel. Swipe up "
                             'or tap to explore my Flutter portfolio.',
-                        onTap: widget.onUnlock,
+                        onTap: () => _triggerUnlock('notification'),
                       ),
                       const SizedBox(height: 10),
                       _LockNotificationCard(
@@ -226,7 +232,7 @@ class _AppleLockScreenState extends State<AppleLockScreen> {
                         title: 'Say hi or check out my apps',
                         body: 'Live Alkmaar weather, AMS clock, Projects '
                             '(GYMPLY, TRDLTOOL, TODAILY) & more inside.',
-                        onTap: widget.onUnlock,
+                        onTap: () => _triggerUnlock('notification'),
                       ),
                     ],
                   ),
@@ -240,8 +246,14 @@ class _AppleLockScreenState extends State<AppleLockScreen> {
                     if (!widget.isIpad)
                       _LockGlassCircleButton(
                         isActive: _flashlightOn,
-                        onTap: () =>
-                            setState(() => _flashlightOn = !_flashlightOn),
+                        onTap: () {
+                          final bool next = !_flashlightOn;
+                          setState(() => _flashlightOn = next);
+                          trackEvent(
+                            'flashlight_toggle',
+                            <String, Object>{'on': next},
+                          );
+                        },
                         child: IosFlashlightGlyph(
                           isOn: _flashlightOn,
                           color: _flashlightOn
@@ -253,7 +265,7 @@ class _AppleLockScreenState extends State<AppleLockScreen> {
                       const SizedBox(width: 50),
                     Expanded(
                       child: TapTarget(
-                        onTap: widget.onUnlock,
+                        onTap: () => _triggerUnlock('tap'),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[

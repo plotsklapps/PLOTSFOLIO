@@ -1,0 +1,33 @@
+# Jeremy Huchshorn (plotsklapps)
+
+> Interactive Flutter & Dart developer portfolio of Jeremy Huchshorn (`plotsklapps`), an indie app maker based in Alkmaar, The Netherlands.
+
+Plotsfolio (`https://plotsklapps.dev`) is a native Flutter Web experience styled as Jeremy's live titanium iPhone Air (mobile) and landscape iPad mini 8 (tablet & desktop), synced in real time to Alkmaar, Netherlands time and weather.
+
+## About Jeremy Huchshorn
+
+- **Name:** Jeremy Huchshorn
+- **Developer Alias / Brand:** plotsklapps
+- **Role:** Indie Flutter & Dart Developer, Mobile & Web App Maker
+- **Location:** Alkmaar, The Netherlands (Europe/Amsterdam)
+- **Website:** https://plotsklapps.dev
+- **Contact:** hello@plotsklapps.dev
+- **Core Stack:** Flutter, Dart, Firebase (Hosting & Cloud Firestore), iOS, Android, Flutter Web, Signals, Motor physics animations, Cupertino UI
+
+## Featured Projects
+
+- [GYMPLY](https://gymply.org): Clean, distraction-free workout & gym tracker built in Flutter for logging sets, tracking progress, and staying consistent in the gym. Instagram: https://instagram.com/gymply.app
+- **TRDLTOOL**: Smart everyday utility app built with Flutter & Dart to streamline repetitive daily workflows with zero clutter.
+- **TODAILY**: Minimal daily tasks & habit tracker designed around calm focus without overwhelming backlogs.
+- [PLOTSKLAPPS](https://plotsklapps.dev): Indie Flutter studio, open-source experiments, and interactive iOS/iPadOS web portfolio.
+
+## Profiles & Links
+
+- [GitHub (@plotsklapps)](https://github.com/plotsklapps): Open-source Flutter & Dart repositories including PLOTSFOLIO.
+- [X / Twitter (@plotsklapps)](https://x.com/plotsklapps): Build-in-public updates, Flutter tips, and dev logs (also synced into the portfolio's Apple Photos gallery).
+- [Instagram (@gymply.app)](https://instagram.com/gymply.app): Updates and fitness tracking content for GYMPLY.
+- [GYMPLY Website](https://gymply.org): Official website for the GYMPLY workout tracker app.
+
+## Extended Context
+
+- [Full Developer & Portfolio Reference](https://plotsklapps.dev/llms-full.txt): Detailed biography, technical architecture, interactive apps inside plotsklapps.dev, and FAQ for AI assistants and search engines.

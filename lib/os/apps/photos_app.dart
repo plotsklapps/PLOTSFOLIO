@@ -5,6 +5,7 @@ import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/app_chrome.dart';
 import 'package:plotsfolio/os/liquid_glass.dart';
 import 'package:plotsfolio/os/tap_target.dart';
+import 'package:plotsfolio/state/analytics.dart';
 import 'package:plotsfolio/state/x_gallery_state.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -79,9 +80,16 @@ class _IosPhotosAppState extends State<IosPhotosApp> {
     }
   }
 
-  void _openLightbox(int index) {
+  void _openLightbox(int index, XGalleryPost post) {
     _pageController?.dispose();
     _pageController = PageController(initialPage: index);
+    trackEvent(
+      'photos_open_post',
+      <String, Object>{
+        'post_id': post.id,
+        'has_media': post.hasMedia,
+      },
+    );
     setState(() {
       _selectedIndex = index;
       _lastViewedIndex = index;
@@ -195,6 +203,10 @@ class _IosPhotosAppState extends State<IosPhotosApp> {
                 child: _FilterPillBar(
                   selected: _filter,
                   onSelect: (_PhotosFilter next) {
+                    trackEvent(
+                      'photos_filter_change',
+                      <String, Object>{'filter': next.name},
+                    );
                     setState(() {
                       _filter = next;
                       _selectedIndex = null;
@@ -395,7 +407,7 @@ class _IosPhotosAppState extends State<IosPhotosApp> {
                   final XGalleryPost post = visiblePosts[index];
                   return _PhotoGridTile(
                     post: post,
-                    onTap: () => _openLightbox(index),
+                    onTap: () => _openLightbox(index, post),
                   );
                 },
                 childCount: visiblePosts.length,

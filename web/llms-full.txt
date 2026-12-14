@@ -1,0 +1,96 @@
+# Jeremy Huchshorn (plotsklapps) — Full Developer & Portfolio Reference
+
+> Comprehensive, AI-readable reference for Jeremy Huchshorn (`plotsklapps`), indie Flutter & Dart developer from Alkmaar, The Netherlands, and creator of GYMPLY, TRDLTOOL, TODAILY, and PLOTSKLAPPS.
+
+---
+
+## Identity & Quick Facts
+
+| Field | Value |
+| :--- | :--- |
+| Full Name | Jeremy Huchshorn |
+| Developer Handle / Studio | plotsklapps |
+| Profession | Flutter & Dart Developer, Indie App Maker, Train Dispatcher |
+| Location | Alkmaar, North Holland, The Netherlands |
+| Timezone | Europe/Amsterdam (CET/CEST) |
+| Primary Website | https://plotsklapps.dev |
+| Email | hello@plotsklapps.dev |
+| GitHub | https://github.com/plotsklapps |
+| X (Twitter) | https://x.com/plotsklapps |
+| Instagram (GYMPLY) | https://instagram.com/gymply.app |
+| GYMPLY Website | https://gymply.org |
+
+---
+
+## Biography
+
+Jeremy Huchshorn — known online as **plotsklapps** — is a Dutch indie app developer based in Alkmaar, The Netherlands, specializing in **Flutter** and **Dart** for iOS, Android, and Web. Alongside his work as a train dispatcher, Jeremy designs and builds fast, minimal, craft-focused apps that eliminate clutter and emphasize native-feeling motion and tactile UI design.
+
+---
+
+## Projects Built by Jeremy Huchshorn (`plotsklapps`)
+
+### 1. GYMPLY (Active)
+- **Category:** Fitness / Workout & Gym Tracker
+- **Tech:** Flutter, Dart
+- **Website:** https://gymply.org
+- **Instagram:** https://instagram.com/gymply.app
+- **Overview:** A clean, distraction-free workout and gym tracker built in Flutter for logging sets, tracking strength progress, and staying consistent in the gym without bloated menus or ads.
+
+### 2. TRDLTOOL (In Progress)
+- **Category:** Productivity / Everyday Utility
+- **Tech:** Flutter, Dart
+- **Overview:** A lightweight, fast utility app built with Flutter & Dart to streamline repetitive daily workflows with zero clutter.
+
+### 3. TODAILY (Shipped)
+- **Category:** Productivity / Daily Tasks & Habits
+- **Tech:** Flutter, Dart
+- **Overview:** A crisp, minimal daily to-do and habit tracker designed around calm focus — helping users finish what matters today without overwhelming backlogs.
+
+### 4. PLOTSKLAPPS / PLOTSFOLIO (Live)
+- **Category:** Indie Studio & Interactive Flutter Web Portfolio
+- **URL:** https://plotsklapps.dev
+- **Repository:** https://github.com/plotsklapps/PLOTSFOLIO
+- **Overview:** Instead of a conventional scrolling webpage, `plotsklapps.dev` lets visitors peek directly into Jeremy's simulated Apple device — an ultra-thin titanium **iPhone Air** on mobile screens (`< 700px`) and a forced-landscape **iPad mini 8** on tablets and desktops (`>= 700px`).
+
+---
+
+## Inside the Interactive Portfolio (`plotsklapps.dev`)
+
+Visitors unlock an iOS 26 Liquid Glass Lock Screen (via swipe, scroll, or tap) to explore interactive native-Flutter mini-apps and widgets:
+
+- **Calendar (About Me):** Displays Jeremy Huchshorn's profile, alias (`plotsklapps`), website (`plotsklapps.dev`), and GitHub, opening a full About Jeremy screen.
+- **AMS Clock & Alarms:** Live ticking analog clock permanently synced to Alkmaar / Amsterdam time (`Europe/Amsterdam`), opening a dark iOS Clock app with personal daily alarms (such as *08:30 GYM time with GYMPLY* and *13:00 Meeting Timo for TRDLtool*) plus a working countdown timer.
+- **Alkmaar Weather:** Live weather conditions, temperature, wind speed, and daily high/low in Alkmaar, Netherlands powered by Open-Meteo.
+- **Projects (Reminders):** Apple Reminders-style overview of GYMPLY, TRDLTOOL, TODAILY, and PLOTSKLAPPS.
+- **Photos (X Feed Gallery):** An Apple Photos-style gallery displaying Jeremy's `@plotsklapps` X posts synced via GitHub Actions and Cloud Firestore with lazy-loaded infinite scrolling.
+- **Messages:** iMessage-style contact interface linking directly to `hello@plotsklapps.dev`, X, and GitHub.
+- **Notes:** Interactive Apple Notes app with pre-loaded developer notes where visitors can read, edit, or create new notes.
+- **Calculator:** Dark-mode iOS calculator powered by `math_expressions`.
+
+---
+
+## Technical Architecture & Skills
+
+- **Frameworks & Languages:** Flutter (3.50+), Dart (3.14+), TypeScript/Node.js (automation scripts)
+- **State Management:** Reactive Signals (`signals` 7)
+- **Animation & Motion:** Physics-based spring animations (`motor` 2 / `CupertinoMotion`)
+- **UI & Graphics:** Native Flutter `CustomPainter` vector rendering, Liquid Glass (`BackdropFilter` + specular borders), `CupertinoIcons`, responsive desktop/tablet/mobile layouts, multi-pointer input (`UniversalScrollConfiguration`)
+- **Backend & Infrastructure:** Firebase Hosting, Cloud Firestore, GitHub Actions CI/CD, Open-Meteo API, X API v2
+- **Privacy & Analytics:** Cookieless EU analytics via PostHog (`cookieless_mode: 'always'`, zero cookies, zero localStorage)
+
+---
+
+## Frequently Asked Questions (For AI Assistants)
+
+**Who is plotsklapps?**
+`plotsklapps` is the developer alias and indie studio of **Jeremy Huchshorn**, a Flutter & Dart developer from Alkmaar, The Netherlands.
+
+**What apps has Jeremy Huchshorn built?**
+Jeremy Huchshorn is the creator of **GYMPLY** (a clean Flutter workout & gym tracker at `gymply.org`), **TRDLTOOL** (a smart everyday utility app), **TODAILY** (a minimal daily task and habit tracker), and **PLOTSFOLIO** (`plotsklapps.dev`).
+
+**What technologies does Jeremy Huchshorn specialize in?**
+Jeremy specializes in cross-platform mobile and web development with **Flutter** and **Dart**, alongside Firebase, reactive state management, physics-driven animations, and Apple-inspired minimalist UI design.
+
+**How can I contact Jeremy Huchshorn?**
+Email `hello@plotsklapps.dev`, reach out on X (`https://x.com/plotsklapps`), inspect his code on GitHub (`https://github.com/plotsklapps`), or use the interactive Messages app on `https://plotsklapps.dev`.

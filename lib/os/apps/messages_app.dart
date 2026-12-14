@@ -5,6 +5,7 @@ import 'package:plotsfolio/data/portfolio_data.dart';
 import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/app_chrome.dart';
 import 'package:plotsfolio/os/tap_target.dart';
+import 'package:plotsfolio/state/analytics.dart';
 import 'package:plotsfolio/state/os_state.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -38,6 +39,7 @@ class _IosMessagesAppState extends State<IosMessagesApp> {
     final String text = _inputController.text.trim();
     if (text.isEmpty) return;
 
+    trackEvent('messages_send');
     sMessages.value = <ChatMessage>[
       ...sMessages.value,
       ChatMessage(
@@ -79,6 +81,10 @@ class _IosMessagesAppState extends State<IosMessagesApp> {
         'subject': 'Message via Plotsfolio',
         'body': body,
       },
+    );
+    trackEvent(
+      'external_link_click',
+      const <String, Object>{'url': 'mailto:${PortfolioLinks.emailAddress}'},
     );
     await launchUrl(mailUri);
   }

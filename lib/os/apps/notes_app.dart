@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/app_chrome.dart';
 import 'package:plotsfolio/os/tap_target.dart';
+import 'package:plotsfolio/state/analytics.dart';
 import 'package:plotsfolio/state/os_state.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -57,6 +58,7 @@ class _IosNotesAppState extends State<IosNotesApp> {
       updatedLabel: 'Just now',
     );
     sNotes.value = <PortfolioNote>[created, ...sNotes.value];
+    trackEvent('notes_create');
     _selectNote(created);
   }
 

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/device/device_shell.dart';
@@ -8,6 +10,7 @@ import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/universal_scroll_configuration.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
 import 'package:plotsfolio/state/alkmaar_weather.dart';
+import 'package:plotsfolio/state/analytics.dart';
 import 'package:plotsfolio/state/battery_state.dart';
 import 'package:plotsfolio/state/x_gallery_state.dart';
 
@@ -17,9 +20,15 @@ import 'package:plotsfolio/state/x_gallery_state.dart';
 /// and device battery monitoring) before mounting the simulated Apple device.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (kIsWeb) {
+    // Expose Flutter's semantic DOM tree on web for screen readers and
+    // JS-rendering search crawlers (such as Googlebot).
+    SemanticsBinding.instance.ensureSemantics();
+  }
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
 
   startAlkmaarClock();
+  startAnalytics();
   unawaited(fetchAlkmaarWeather());
   unawaited(startBatteryMonitoring());
   unawaited(fetchGalleryPosts());

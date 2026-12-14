@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
+import 'package:plotsfolio/state/analytics.dart';
 import 'package:plotsfolio/state/os_state.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -46,6 +47,7 @@ class DeviceShell extends StatelessWidget {
         child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
             final bool isIpad = constraints.maxWidth >= tabletBreakpoint;
+            setAnalyticsDevice(isIpad ? 'ipad_mini_8' : 'iphone_air');
             final DeviceFormFactor formFactor = isIpad
                 ? DeviceFormFactor.ipadMini8
                 : DeviceFormFactor.iphoneAir;

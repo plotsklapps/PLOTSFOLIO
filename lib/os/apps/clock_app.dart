@@ -7,6 +7,7 @@ import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/app_chrome.dart';
 import 'package:plotsfolio/os/tap_target.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
+import 'package:plotsfolio/state/analytics.dart';
 import 'package:plotsfolio/state/os_state.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -97,6 +98,7 @@ class _IosClockAppState extends State<IosClockApp> {
         return aMin.compareTo(bMin);
       });
     sAlarms.value = next;
+    trackEvent('clock_add_alarm');
     setState(() => _showingAddAlarm = false);
   }
 
@@ -105,6 +107,10 @@ class _IosClockAppState extends State<IosClockApp> {
         (_pickedHours * 3600 + _pickedMinutes * 60 + _pickedSeconds);
     if (seconds <= 0) return;
 
+    trackEvent(
+      'clock_start_timer',
+      <String, Object>{'seconds': seconds},
+    );
     _countdownTimer?.cancel();
     setState(() {
       _totalSeconds = seconds;
