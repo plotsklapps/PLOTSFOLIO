@@ -7,6 +7,7 @@ import 'package:plotsfolio/os/apps/clock_app.dart';
 import 'package:plotsfolio/os/apps/info_apps.dart';
 import 'package:plotsfolio/os/apps/messages_app.dart';
 import 'package:plotsfolio/os/apps/notes_app.dart';
+import 'package:plotsfolio/os/apps/photos_app.dart';
 import 'package:plotsfolio/os/home_screen.dart';
 import 'package:plotsfolio/os/ios_wallpaper.dart';
 import 'package:plotsfolio/os/lock_screen.dart';
@@ -215,6 +216,11 @@ class _AppleOsRootState extends State<AppleOsRoot> {
       case ActiveOsApp.clock:
         return IosClockApp(
           key: const ValueKey<String>('clock'),
+          isIpad: isIpad,
+        );
+      case ActiveOsApp.photos:
+        return IosPhotosApp(
+          key: const ValueKey<String>('photos'),
           isIpad: isIpad,
         );
     }

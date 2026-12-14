@@ -9,6 +9,7 @@ import 'package:plotsfolio/os/universal_scroll_configuration.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
 import 'package:plotsfolio/state/alkmaar_weather.dart';
 import 'package:plotsfolio/state/battery_state.dart';
+import 'package:plotsfolio/state/x_gallery_state.dart';
 
 /// Application entry point.
 ///
@@ -21,6 +22,7 @@ Future<void> main() async {
   startAlkmaarClock();
   unawaited(fetchAlkmaarWeather());
   unawaited(startBatteryMonitoring());
+  unawaited(fetchGalleryPosts());
 
   runApp(const MainEntry());
 }

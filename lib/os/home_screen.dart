@@ -197,7 +197,6 @@ class AppleHomeScreen extends StatelessWidget {
   }
 
   /// Shared Liquid Glass Dock holding the four core Apple-style mini-apps.
-  /// Photos is intentionally rendered without an `onTap` handler for now.
   Widget _buildDock({required double iconSize, required bool isIpad}) {
     final List<Widget> dockIcons = <Widget>[
       AppleAppIcon(
@@ -226,6 +225,7 @@ class AppleHomeScreen extends StatelessWidget {
         label: 'Photos',
         size: iconSize,
         showLabel: false,
+        onTap: () => sActiveApp.value = ActiveOsApp.photos,
       ),
     ];
 

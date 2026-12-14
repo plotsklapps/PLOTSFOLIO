@@ -1,0 +1,38 @@
+name: Sync X Posts to Firestore
+
+on:
+  # Runs once a day at 08:00 UTC to import any new @plotsklapps posts.
+  schedule:
+    - cron: '0 8 * * *'
+  # Manual trigger in GitHub Actions (optionally paste a single X post URL).
+  workflow_dispatch:
+    inputs:
+      tweet_url:
+        description: 'Optional: paste a specific x.com/plotsklapps/status/... URL to import just that post'
+        required: false
+        default: ''
+      max_results:
+        description: 'How many recent posts to check on timeline sync (5-100)'
+        required: false
+        default: '20'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync @plotsklapps posts to Firestore
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          X_USERNAME: plotsklapps
+          TWEET_URL: ${{ github.event.inputs.tweet_url }}
+          MAX_RESULTS: ${{ github.event.inputs.max_results || '20' }}
+        run: node .github/scripts/sync_x_posts.mjs

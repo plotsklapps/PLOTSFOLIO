@@ -10,6 +10,7 @@ enum ActiveOsApp {
   projects,
   weather,
   clock,
+  photos,
 }
 
 /// Whether the simulated iPhone Air / iPad mini 8 is on the Lock Screen.

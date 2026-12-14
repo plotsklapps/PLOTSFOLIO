@@ -21,7 +21,7 @@ class Ios26GlassClock extends StatelessWidget {
   Widget build(BuildContext context) {
     final String hStr = hour.toString().padLeft(2, '0');
     final String mStr = minute.toString().padLeft(2, '0');
-    final double width = height * 1.58;
+    final double width = height * 1.66;
 
     return RepaintBoundary(
       child: SizedBox(
@@ -56,9 +56,9 @@ class _Ios26GlassClockPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final double h = size.height;
-    final double digitW = size.width * 0.21;
-    final double gap = size.width * 0.025;
-    final double colonW = size.width * 0.09;
+    final double digitW = size.width * 0.198;
+    final double gap = size.width * 0.026;
+    final double colonW = size.width * 0.148;
 
     final double totalW = digitW * 4 + gap * 2 + colonW;
     final double startX = (size.width - totalW) / 2;
@@ -77,7 +77,7 @@ class _Ios26GlassClockPainter extends CustomPainter {
       ..addPath(_buildDigitPath(d3, digitW, h), Offset(x3, 0));
 
     // Floating circular Liquid Glass colon dots between HH and MM.
-    final double dotR = digitW * 0.14;
+    final double dotR = digitW * 0.135;
     allGlyphs
       ..addOval(Rect.fromCircle(center: Offset(xColon, h * 0.34), radius: dotR))
       ..addOval(
@@ -214,15 +214,19 @@ class _Ios26GlassClockPainter extends CustomPainter {
   Path _digitTwo(double w, double h, double t, double ty) {
     return Path()
       ..moveTo(0, h * 0.25)
+      // Outer top arch from left hook over top to right side.
       ..cubicTo(0, h * 0.05, w * 0.18, 0, w * 0.50, 0)
       ..cubicTo(w * 0.82, 0, w, h * 0.06, w, h * 0.24)
-      ..cubicTo(w, h * 0.48, w * 0.56, h * 0.64, w * 0.04, h - ty * 0.85)
-      ..lineTo(0, h - ty * 0.65)
-      ..lineTo(0, h)
-      ..lineTo(w, h)
+      // Right (lower-right) edge of diagonal sweep down into inner bottom bar.
+      ..cubicTo(w, h * 0.48, w * 0.62, h * 0.66, t * 1.18, h - ty)
+      // Flat bottom bar (top-right, bottom-right, bottom-left, left edge).
       ..lineTo(w, h - ty)
-      ..lineTo(w * 0.23, h - ty)
-      ..cubicTo(w * 0.42, h * 0.60, w - t, h * 0.45, w - t, h * 0.24)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..lineTo(0, h - ty * 0.95)
+      // Left (upper-left) edge of diagonal sweep back up to inner top arch.
+      ..cubicTo(w * 0.40, h * 0.60, w - t, h * 0.43, w - t, h * 0.24)
+      // Inner top arch returning cleanly to the left hook.
       ..cubicTo(w - t, h * 0.12, w * 0.74, ty, w * 0.50, ty)
       ..cubicTo(w * 0.26, ty, t, h * 0.12, t, h * 0.25)
       ..close();

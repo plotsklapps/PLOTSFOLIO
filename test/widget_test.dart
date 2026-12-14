@@ -2,11 +2,25 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plotsfolio/main.dart';
 import 'package:plotsfolio/state/os_state.dart';
+import 'package:plotsfolio/state/x_gallery_state.dart';
 
 void main() {
   setUp(() {
     sIsLocked.value = true;
     sActiveApp.value = ActiveOsApp.none;
+    sGalleryLoadedOnce.value = true;
+    sGalleryPosts.value = <XGalleryPost>[
+      XGalleryPost(
+        id: '1001',
+        text: 'Building Plotsfolio with Flutter & motor springs!',
+        createdAt: DateTime(2026, 12, 14),
+        tweetUrl: 'https://x.com/plotsklapps/status/1001',
+        authorHandle: 'plotsklapps',
+        mediaUrls: const <String>[],
+        likeCount: 12,
+        repostCount: 2,
+      ),
+    ];
   });
 
   testWidgets('Unlocks iPhone Air Lock Screen and opens Notes app', (
@@ -41,12 +55,30 @@ void main() {
 
     expect(find.text('Welcome to my phone'), findsOneWidget);
 
-    // Return home and verify Photos is non-tappable.
+    // Return home and open Photos gallery backed by synced X posts.
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Photos'));
     await tester.pumpAndSettle();
-    expect(sActiveApp.value, ActiveOsApp.none);
+    expect(sActiveApp.value, ActiveOsApp.photos);
+    expect(find.text('Library'), findsOneWidget);
+    expect(
+      find.text('Building Plotsfolio with Flutter & motor springs!'),
+      findsOneWidget,
+    );
+
+    // Tap the post tile to open the fullscreen viewer with View on X button.
+    await tester.tap(
+      find.text('Building Plotsfolio with Flutter & motor springs!'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('View on X'), findsOneWidget);
+
+    // Close lightbox and return Home.
+    await tester.tap(find.text('Photos').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
 
     // Tap AMS Clock widget to open the iOS Alarms & Timers app.
     await tester.tap(find.bySemanticsLabel('AMS Clock'));
