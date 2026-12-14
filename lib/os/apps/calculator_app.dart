@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:math_expressions/math_expressions.dart';
+import 'package:motor/motor.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/app_chrome.dart';
 
 /// Authentic iOS dark-mode Calculator app powered by `math_expressions`.
@@ -109,13 +111,13 @@ class _IosCalculatorAppState extends State<IosCalculatorApp> {
     ];
 
     return ColoredBox(
-      color: const Color(0xFF000000),
+      color: ApplePalette.oledBlack,
       child: Column(
         children: <Widget>[
           IosAppHeader(
             title: 'Calculator',
             isIpad: widget.isIpad,
-            accentColor: const Color(0xFFFF9F0A),
+            accentColor: ApplePalette.orange,
           ),
           Expanded(
             child: Center(
@@ -186,13 +188,13 @@ class _IosCalculatorAppState extends State<IosCalculatorApp> {
                                   <String>{'AC', '⌫', '%'}.contains(key);
 
                               final Color bg = isOperator
-                                  ? const Color(0xFFFF9F0A)
+                                  ? ApplePalette.orange
                                   : isUtility
                                       ? const Color(0xFFA5A5A5)
                                       : const Color(0xFF333333);
                               final Color fg = isUtility
-                                  ? const Color(0xFF000000)
-                                  : const Color(0xFFFFFFFF);
+                                  ? ApplePalette.oledBlack
+                                  : ApplePalette.white;
 
                               return Expanded(
                                 flex: isZero ? 2 : 1,
@@ -261,20 +263,34 @@ class _CalcKeyState extends State<_CalcKey> {
           widget.onTap();
         },
         onTapCancel: () => setState(() => _pressed = false),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 80),
-          height: widget.height,
-          decoration: BoxDecoration(
-            color: _pressed
-                ? Color.lerp(widget.background, const Color(0xFFFFFFFF), 0.28)
-                : widget.background,
-            borderRadius: BorderRadius.circular(widget.height / 2),
-          ),
-          alignment:
-              widget.alignLeft ? Alignment.centerLeft : Alignment.center,
-          padding: widget.alignLeft
-              ? const EdgeInsets.only(left: 28)
-              : EdgeInsets.zero,
+        // Tactile spring key highlight & press bounce driven by `motor`.
+        child: SingleMotionBuilder(
+          debugLabel: 'CalcKeyPress',
+          value: _pressed ? 1 : 0,
+          motion: AppleMotions.press,
+          builder: (BuildContext context, double rawT, Widget? labelChild) {
+            final double t = rawT.clamp(0, 1);
+            return Transform.scale(
+              scale: 1 - t * 0.04,
+              child: Container(
+                height: widget.height,
+                decoration: BoxDecoration(
+                  color: Color.lerp(
+                    widget.background,
+                    ApplePalette.white,
+                    t * 0.28,
+                  ),
+                  borderRadius: BorderRadius.circular(widget.height / 2),
+                ),
+                alignment:
+                    widget.alignLeft ? Alignment.centerLeft : Alignment.center,
+                padding: widget.alignLeft
+                    ? const EdgeInsets.only(left: 28)
+                    : EdgeInsets.zero,
+                child: labelChild,
+              ),
+            );
+          },
           child: Text(
             widget.label,
             style: TextStyle(

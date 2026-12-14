@@ -1,6 +1,8 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/app_chrome.dart';
+import 'package:plotsfolio/os/tap_target.dart';
 import 'package:plotsfolio/state/os_state.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -19,8 +21,6 @@ class IosNotesApp extends SignalStatefulWidget {
 }
 
 class _IosNotesAppState extends State<IosNotesApp> {
-  static const Color _notesYellow = Color(0xFFFFD60A);
-
   String? _selectedNoteId;
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _bodyController = TextEditingController();
@@ -90,20 +90,18 @@ class _IosNotesAppState extends State<IosNotesApp> {
           IosAppHeader(
             title: showingEditorOnPhone ? '' : 'Notes',
             isIpad: widget.isIpad,
-            accentColor: _notesYellow,
+            accentColor: ApplePalette.yellow,
             backLabel: showingEditorOnPhone ? 'Notes' : 'Home',
             onBack: showingEditorOnPhone
                 ? () => setState(() => _selectedNoteId = null)
                 : null,
-            trailing: MouseRegion(
-              cursor: SystemMouseCursors.click,
-              child: GestureDetector(
-                onTap: _createNewNote,
-                child: const Icon(
-                  CupertinoIcons.square_pencil,
-                  size: 19,
-                  color: _notesYellow,
-                ),
+            trailing: TapTarget(
+              onTap: _createNewNote,
+              semanticsLabel: 'Create note',
+              child: const Icon(
+                CupertinoIcons.square_pencil,
+                size: 19,
+                color: ApplePalette.yellow,
               ),
             ),
           ),
@@ -142,63 +140,60 @@ class _IosNotesAppState extends State<IosNotesApp> {
         final bool selected = note.id == _selectedNoteId;
         final String preview = note.body.replaceAll('\n', ' ').trim();
 
-        return MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: GestureDetector(
-            onTap: () => _selectNote(note),
-            child: Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
+        return TapTarget(
+          onTap: () => _selectNote(note),
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: selected
+                  ? const Color(0xFF3A3420)
+                  : const Color(0xFF222226),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
                 color: selected
-                    ? const Color(0xFF3A3420)
-                    : const Color(0xFF222226),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: selected
-                      ? _notesYellow.withValues(alpha: 0.65)
-                      : const Color(0x14FFFFFF),
+                    ? ApplePalette.yellow.withValues(alpha: 0.65)
+                    : const Color(0x14FFFFFF),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  note.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: ApplePalette.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    note.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Color(0xFFFFFFFF),
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
+                const SizedBox(height: 4),
+                Row(
+                  children: <Widget>[
+                    Text(
+                      note.updatedLabel,
+                      style: const TextStyle(
+                        color: ApplePalette.yellow,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    children: <Widget>[
-                      Text(
-                        note.updatedLabel,
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        preview.isEmpty ? 'No additional text' : preview,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: _notesYellow,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
+                          color: ApplePalette.white60,
+                          fontSize: 12.5,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          preview.isEmpty ? 'No additional text' : preview,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Color(0x99FFFFFF),
-                            fontSize: 12.5,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         );
@@ -223,9 +218,9 @@ class _IosNotesAppState extends State<IosNotesApp> {
           TextField(
             controller: _titleController,
             onChanged: (_) => _saveCurrentEdits(),
-            cursorColor: _notesYellow,
+            cursorColor: ApplePalette.yellow,
             style: const TextStyle(
-              color: Color(0xFFFFFFFF),
+              color: ApplePalette.white,
               fontSize: 22,
               fontWeight: FontWeight.w700,
             ),
@@ -243,9 +238,9 @@ class _IosNotesAppState extends State<IosNotesApp> {
               onChanged: (_) => _saveCurrentEdits(),
               maxLines: null,
               expands: true,
-              cursorColor: _notesYellow,
+              cursorColor: ApplePalette.yellow,
               style: const TextStyle(
-                color: Color(0xE6FFFFFF),
+                color: ApplePalette.white90,
                 fontSize: 15,
                 height: 1.5,
               ),

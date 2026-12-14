@@ -1,15 +1,17 @@
 import 'package:flutter/widgets.dart';
+import 'package:plotsfolio/data/portfolio_data.dart';
 import 'package:plotsfolio/os/apple_icons.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/liquid_glass.dart';
 import 'package:plotsfolio/os/widgets/alkmaar_weather_widget.dart';
 import 'package:plotsfolio/os/widgets/ams_clock_widget.dart';
 import 'package:plotsfolio/os/widgets/calendar_about_widget.dart';
 import 'package:plotsfolio/os/widgets/projects_widget.dart';
 import 'package:plotsfolio/state/os_state.dart';
-import 'package:plotsfolio/utils/utils.dart';
 
 /// Authentic iOS 26 (iPhone Air) and iPadOS 26 (iPad mini 8 landscape) Home
-/// Screen with Jeremy's widgets, social icons, and Liquid Glass dock.
+/// Screen displaying Jeremy's live widgets, social icons, and Liquid Glass
+/// dock. Both form factors share the exact same widgets and app actions.
 class AppleHomeScreen extends StatelessWidget {
   const AppleHomeScreen({
     required this.isIpad,
@@ -23,12 +25,15 @@ class AppleHomeScreen extends StatelessWidget {
     return isIpad ? _buildIpadHome() : _buildIphoneHome();
   }
 
+  /// Compact 4-column iPhone Air vertical layout.
   Widget _buildIphoneHome() {
+    final List<Widget> socialIcons = _buildSocialIcons(iconSize: 60);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 60, 18, 22),
       child: Column(
         children: <Widget>[
-          // Top 4x2 Calendar (About Me) widget.
+          // Row 1: Full-width Calendar ("About Me") widget.
           SizedBox(
             height: 150,
             child: CalendarAboutWidget(
@@ -36,27 +41,13 @@ class AppleHomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          // Middle-top 2x2 pair: AMS Clock + Alkmaar Weather.
+          // Row 2: Side-by-side AMS analog clock and Alkmaar weather widgets.
           SizedBox(
             height: 158,
-            child: Row(
-              children: <Widget>[
-                Expanded(
-                  child: AmsClockWidget(
-                    onTap: () => sActiveApp.value = ActiveOsApp.clock,
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: AlkmaarWeatherWidget(
-                    onTap: () => sActiveApp.value = ActiveOsApp.weather,
-                  ),
-                ),
-              ],
-            ),
+            child: _buildClockAndWeatherRow(gap: 14),
           ),
           const SizedBox(height: 14),
-          // Middle-bottom 4x2 Projects (Reminders / To-Do) widget.
+          // Row 3: Full-width Projects (Reminders / To-Do) widget.
           SizedBox(
             height: 152,
             child: ProjectsTodoWidget(
@@ -64,69 +55,38 @@ class AppleHomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          // Socials row on a 4-column iOS grid.
+          // Row 4: Social icons aligned to a standard 4-column iOS grid.
           Row(
             children: <Widget>[
-              Expanded(
-                child: AppleAppIcon(
-                  kind: AppleIconKind.x,
-                  label: 'X',
-                  onTap: () {
-                    Utils.launchXURL().ignore();
-                  },
-                ),
-              ),
-              Expanded(
-                child: AppleAppIcon(
-                  kind: AppleIconKind.github,
-                  label: 'GitHub',
-                  onTap: () {
-                    Utils.launchGithubURL().ignore();
-                  },
-                ),
-              ),
-              Expanded(
-                child: AppleAppIcon(
-                  kind: AppleIconKind.instagram,
-                  label: 'Instagram',
-                  onTap: () {
-                    Utils.launchInstagramURL().ignore();
-                  },
-                ),
-              ),
+              for (final Widget icon in socialIcons) Expanded(child: icon),
               const Expanded(child: SizedBox.shrink()),
             ],
           ),
           const Spacer(),
-          // Subtle iOS page indicator pill.
+          // Subtle iOS Home Screen page indicator pill.
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: const Color(0x2EFFFFFF),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Container(
-                  width: 6,
-                  height: 6,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFFFFFF),
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ],
+            child: Container(
+              width: 6,
+              height: 6,
+              decoration: const BoxDecoration(
+                color: ApplePalette.white,
+                shape: BoxShape.circle,
+              ),
             ),
           ),
           const SizedBox(height: 14),
-          // Liquid Glass 4-icon Dock.
           _buildDock(iconSize: 58, isIpad: false),
         ],
       ),
     );
   }
 
+  /// Two-column landscape iPad mini 8 layout with floating iPadOS Dock.
   Widget _buildIpadHome() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(48, 48, 48, 24),
@@ -137,7 +97,7 @@ class AppleHomeScreen extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  // Left: Calendar (About) + AMS Clock & Alkmaar Weather.
+                  // Left half: Calendar (About) above AMS Clock + Weather.
                   Expanded(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -151,29 +111,13 @@ class AppleHomeScreen extends StatelessWidget {
                         const SizedBox(height: 22),
                         SizedBox(
                           height: 204,
-                          child: Row(
-                            children: <Widget>[
-                              Expanded(
-                                child: AmsClockWidget(
-                                  onTap: () =>
-                                      sActiveApp.value = ActiveOsApp.clock,
-                                ),
-                              ),
-                              const SizedBox(width: 22),
-                              Expanded(
-                                child: AlkmaarWeatherWidget(
-                                  onTap: () =>
-                                      sActiveApp.value = ActiveOsApp.weather,
-                                ),
-                              ),
-                            ],
-                          ),
+                          child: _buildClockAndWeatherRow(gap: 22),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(width: 34),
-                  // Right canvas: Projects (To-Do) + Social app icons.
+                  // Right half: Projects widget above social app icons.
                   Expanded(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -188,32 +132,7 @@ class AppleHomeScreen extends StatelessWidget {
                         const SizedBox(height: 36),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: <Widget>[
-                            AppleAppIcon(
-                              kind: AppleIconKind.x,
-                              label: 'X',
-                              size: 72,
-                              onTap: () {
-                                Utils.launchXURL().ignore();
-                              },
-                            ),
-                            AppleAppIcon(
-                              kind: AppleIconKind.github,
-                              label: 'GitHub',
-                              size: 72,
-                              onTap: () {
-                                Utils.launchGithubURL().ignore();
-                              },
-                            ),
-                            AppleAppIcon(
-                              kind: AppleIconKind.instagram,
-                              label: 'Instagram',
-                              size: 72,
-                              onTap: () {
-                                Utils.launchInstagramURL().ignore();
-                              },
-                            ),
-                          ],
+                          children: _buildSocialIcons(iconSize: 72),
                         ),
                       ],
                     ),
@@ -222,13 +141,63 @@ class AppleHomeScreen extends StatelessWidget {
               ),
             ),
           ),
-          // Floating iPadOS Liquid Glass Dock.
           _buildDock(iconSize: 64, isIpad: true),
         ],
       ),
     );
   }
 
+  /// Shared 2x2 pair for the live Netherlands clock and Alkmaar weather card.
+  Widget _buildClockAndWeatherRow({required double gap}) {
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: AmsClockWidget(
+            onTap: () => sActiveApp.value = ActiveOsApp.clock,
+          ),
+        ),
+        SizedBox(width: gap),
+        Expanded(
+          child: AlkmaarWeatherWidget(
+            onTap: () => sActiveApp.value = ActiveOsApp.weather,
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Shared external social link icons used on both iPhone Air and iPad mini.
+  List<Widget> _buildSocialIcons({required double iconSize}) {
+    return <Widget>[
+      AppleAppIcon(
+        kind: AppleIconKind.x,
+        label: 'X',
+        size: iconSize,
+        onTap: () {
+          PortfolioLinks.open(PortfolioLinks.x).ignore();
+        },
+      ),
+      AppleAppIcon(
+        kind: AppleIconKind.github,
+        label: 'GitHub',
+        size: iconSize,
+        onTap: () {
+          PortfolioLinks.open(PortfolioLinks.github).ignore();
+        },
+      ),
+      AppleAppIcon(
+        kind: AppleIconKind.instagram,
+        label: 'Instagram',
+        size: iconSize,
+        onTap: () {
+          PortfolioLinks.open(PortfolioLinks.instagram).ignore();
+        },
+      ),
+    ];
+  }
+
+  /// Shared Liquid Glass Dock holding the four core Apple-style mini-apps.
+  /// Photos is intentionally rendered without an `onTap` handler for now.
   Widget _buildDock({required double iconSize, required bool isIpad}) {
     final List<Widget> dockIcons = <Widget>[
       AppleAppIcon(
@@ -252,7 +221,6 @@ class AppleHomeScreen extends StatelessWidget {
         showLabel: false,
         onTap: () => sActiveApp.value = ActiveOsApp.calculator,
       ),
-      // Photos icon intentionally non-tappable for now.
       AppleAppIcon(
         kind: AppleIconKind.photos,
         label: 'Photos',
@@ -261,6 +229,8 @@ class AppleHomeScreen extends StatelessWidget {
       ),
     ];
 
+    // On iPadOS the dock floats as a compact centered pill; on iOS it spans
+    // the full bottom width with evenly distributed icons.
     if (isIpad) {
       return LiquidGlass(
         borderRadius: 28,

@@ -1,12 +1,15 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:plotsfolio/data/portfolio_data.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/app_chrome.dart';
-import 'package:plotsfolio/os/widgets/projects_widget.dart';
+import 'package:plotsfolio/os/tap_target.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
 import 'package:plotsfolio/state/alkmaar_weather.dart';
-import 'package:plotsfolio/utils/utils.dart';
 import 'package:signals/signals_flutter.dart';
 
-/// Detail view opened when tapping the Calendar (About Me) widget.
+/// Expanded About screen opened when tapping the Home Screen Calendar widget.
+/// Renders the same [kProfileEntries] data shown on the widget so profile copy
+/// stays in one single place.
 class IosAboutCalendarApp extends SignalWidget {
   const IosAboutCalendarApp({
     required this.isIpad,
@@ -18,6 +21,8 @@ class IosAboutCalendarApp extends SignalWidget {
   @override
   Widget build(BuildContext context) {
     final DateTime now = sAlkmaarTime.value;
+    // Skip the first NAME entry because it is featured as the hero title above.
+    final Iterable<ProfileEntry> detailEntries = kProfileEntries.skip(1);
 
     return ColoredBox(
       color: const Color(0xFF111215),
@@ -26,7 +31,7 @@ class IosAboutCalendarApp extends SignalWidget {
           IosAppHeader(
             title: 'About Jeremy',
             isIpad: isIpad,
-            accentColor: const Color(0xFF479EFF),
+            accentColor: ApplePalette.blueLight,
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -42,62 +47,52 @@ class IosAboutCalendarApp extends SignalWidget {
                   Text(
                     alkmaarFullDate(now).toUpperCase(),
                     style: const TextStyle(
-                      color: Color(0xFF479EFF),
+                      color: ApplePalette.blueLight,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'Jeremy Huchshorn',
-                    style: TextStyle(
-                      color: Color(0xFFFFFFFF),
+                  Text(
+                    kProfileEntries.first.title,
+                    style: const TextStyle(
+                      color: ApplePalette.white,
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.5,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Indie Flutter & Dart Developer · Alkmaar, The Netherlands',
-                    style: TextStyle(
+                  Text(
+                    kProfileEntries.first.detail,
+                    style: const TextStyle(
                       color: Color(0xA6FFFFFF),
                       fontSize: 14,
                     ),
                   ),
                   const SizedBox(height: 20),
-                  const _InfoRowCard(
-                    accent: Color(0xFFFF9F0A),
-                    label: 'DEVELOPER ALIAS',
-                    value: 'plotsklapps',
-                    detail: 'Crafting fast, focused Flutter apps & web tools',
-                  ),
-                  const SizedBox(height: 10),
-                  const _InfoRowCard(
-                    accent: Color(0xFF30D158),
-                    label: 'WEBSITE',
-                    value: 'plotsklapps.dev',
-                    detail: 'Interactive iOS/iPadOS Flutter Web portfolio',
-                  ),
-                  const SizedBox(height: 10),
+                  for (final ProfileEntry entry in detailEntries) ...<Widget>[
+                    _InfoRowCard(
+                      accent: entry.accent,
+                      label: entry.fullLabel,
+                      value: entry.title,
+                      detail: entry.detail,
+                      onTap: entry.url == null
+                          ? null
+                          : () {
+                              PortfolioLinks.open(entry.url!).ignore();
+                            },
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                   _InfoRowCard(
-                    accent: const Color(0xFFBF5AF2),
-                    label: 'GITHUB',
-                    value: 'github.com/plotsklapps',
-                    detail: 'Tap to open repositories',
-                    onTap: () {
-                      Utils.launchGithubURL().ignore();
-                    },
-                  ),
-                  const SizedBox(height: 10),
-                  _InfoRowCard(
-                    accent: const Color(0xFF0A84FF),
+                    accent: ApplePalette.blue,
                     label: 'SOCIALS',
                     value: 'x.com/plotsklapps · @gymply.app',
                     detail: 'Tap to open X profile',
                     onTap: () {
-                      Utils.launchXURL().ignore();
+                      PortfolioLinks.open(PortfolioLinks.x).ignore();
                     },
                   ),
                 ],
@@ -127,76 +122,73 @@ class _InfoRowCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget card = Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1C1D22),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x16FFFFFF)),
+    return TapTarget(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: const Color(0xFF1C1D22),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0x16FFFFFF)),
+        ),
+        child: Row(
+          children: <Widget>[
+            Container(
+              width: 4,
+              height: 44,
+              decoration: BoxDecoration(
+                color: accent,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    label,
+                    style: const TextStyle(
+                      color: ApplePalette.white50,
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.6,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    value,
+                    style: const TextStyle(
+                      color: ApplePalette.white,
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  Text(
+                    detail,
+                    style: const TextStyle(
+                      color: ApplePalette.white60,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (onTap != null)
+              const Icon(
+                CupertinoIcons.arrow_up_right_square,
+                size: 16,
+                color: Color(0x88FFFFFF),
+              ),
+          ],
+        ),
       ),
-      child: Row(
-        children: <Widget>[
-          Container(
-            width: 4,
-            height: 44,
-            decoration: BoxDecoration(
-              color: accent,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  label,
-                  style: const TextStyle(
-                    color: Color(0x80FFFFFF),
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.6,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  value,
-                  style: const TextStyle(
-                    color: Color(0xFFFFFFFF),
-                    fontSize: 15.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                Text(
-                  detail,
-                  style: const TextStyle(
-                    color: Color(0x99FFFFFF),
-                    fontSize: 12.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (onTap != null)
-            const Icon(
-              CupertinoIcons.arrow_up_right_square,
-              size: 16,
-              color: Color(0x88FFFFFF),
-            ),
-        ],
-      ),
-    );
-
-    if (onTap == null) return card;
-
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(onTap: onTap, child: card),
     );
   }
 }
 
-/// Detail view opened when tapping the Projects (Reminders) widget.
+/// Expanded Projects screen opened when tapping the Reminders widget,
+/// showcasing full descriptions for every entry in [kPortfolioProjects].
 class IosProjectsApp extends StatelessWidget {
   const IosProjectsApp({
     required this.isIpad,
@@ -214,7 +206,7 @@ class IosProjectsApp extends StatelessWidget {
           IosAppHeader(
             title: 'Projects',
             isIpad: isIpad,
-            accentColor: const Color(0xFFFF9F0A),
+            accentColor: ApplePalette.orange,
           ),
           Expanded(
             child: ListView.separated(
@@ -227,7 +219,7 @@ class IosProjectsApp extends StatelessWidget {
               itemCount: kPortfolioProjects.length,
               separatorBuilder: (_, __) => const SizedBox(height: 12),
               itemBuilder: (BuildContext context, int index) {
-                final PortfolioProject p = kPortfolioProjects[index];
+                final PortfolioProject project = kPortfolioProjects[index];
                 return Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -245,14 +237,14 @@ class IosProjectsApp extends StatelessWidget {
                             height: 12,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: p.accent,
+                              color: project.accent,
                             ),
                           ),
                           const SizedBox(width: 9),
                           Text(
-                            p.name,
+                            project.name,
                             style: const TextStyle(
-                              color: Color(0xFFFFFFFF),
+                              color: ApplePalette.white,
                               fontSize: 17,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.3,
@@ -265,13 +257,13 @@ class IosProjectsApp extends StatelessWidget {
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              color: p.accent.withValues(alpha: 0.18),
+                              color: project.accent.withValues(alpha: 0.18),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
-                              p.status,
+                              project.status,
                               style: TextStyle(
-                                color: p.accent,
+                                color: project.accent,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -281,18 +273,18 @@ class IosProjectsApp extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        p.tagline,
+                        project.tagline,
                         style: const TextStyle(
-                          color: Color(0xE6FFFFFF),
+                          color: ApplePalette.white90,
                           fontSize: 13.5,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        p.description,
+                        project.description,
                         style: const TextStyle(
-                          color: Color(0x99FFFFFF),
+                          color: ApplePalette.white60,
                           fontSize: 13,
                           height: 1.4,
                         ),
@@ -309,7 +301,8 @@ class IosProjectsApp extends StatelessWidget {
   }
 }
 
-/// Detail view opened when tapping the Alkmaar Weather widget.
+/// Expanded Weather screen opened when tapping the Alkmaar Weather widget.
+/// Always reflects Alkmaar, North Holland via [sAlkmaarWeather].
 class IosAlkmaarWeatherApp extends SignalWidget {
   const IosAlkmaarWeatherApp({
     required this.isIpad,
@@ -343,18 +336,16 @@ class IosAlkmaarWeatherApp extends SignalWidget {
           IosAppHeader(
             title: 'Weather',
             isIpad: isIpad,
-            accentColor: const Color(0xFFFFFFFF),
-            trailing: MouseRegion(
-              cursor: SystemMouseCursors.click,
-              child: GestureDetector(
-                onTap: () {
-                  fetchAlkmaarWeather().ignore();
-                },
-                child: const Icon(
-                  CupertinoIcons.arrow_clockwise,
-                  size: 17,
-                  color: Color(0xFFFFFFFF),
-                ),
+            accentColor: ApplePalette.white,
+            trailing: TapTarget(
+              onTap: () {
+                fetchAlkmaarWeather().ignore();
+              },
+              semanticsLabel: 'Refresh weather',
+              child: const Icon(
+                CupertinoIcons.arrow_clockwise,
+                size: 17,
+                color: ApplePalette.white,
               ),
             ),
           ),
@@ -380,7 +371,7 @@ class IosAlkmaarWeatherApp extends SignalWidget {
                       const Text(
                         'Alkmaar',
                         style: TextStyle(
-                          color: Color(0xFFFFFFFF),
+                          color: ApplePalette.white,
                           fontSize: 34,
                           fontWeight: FontWeight.w400,
                         ),
@@ -388,7 +379,7 @@ class IosAlkmaarWeatherApp extends SignalWidget {
                       Text(
                         '$temp°',
                         style: const TextStyle(
-                          color: Color(0xFFFFFFFF),
+                          color: ApplePalette.white,
                           fontSize: 88,
                           fontWeight: FontWeight.w200,
                           height: 1.05,
@@ -400,13 +391,13 @@ class IosAlkmaarWeatherApp extends SignalWidget {
                           Icon(
                             weather.icon,
                             size: 18,
-                            color: const Color(0xFFFFFFFF),
+                            color: ApplePalette.white,
                           ),
                           const SizedBox(width: 6),
                           Text(
                             weather.conditionLabel,
                             style: const TextStyle(
-                              color: Color(0xFFFFFFFF),
+                              color: ApplePalette.white,
                               fontSize: 18,
                               fontWeight: FontWeight.w500,
                             ),
@@ -417,7 +408,7 @@ class IosAlkmaarWeatherApp extends SignalWidget {
                       Text(
                         'H:$maxT°   L:$minT°',
                         style: const TextStyle(
-                          color: Color(0xE6FFFFFF),
+                          color: ApplePalette.white90,
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
                         ),
@@ -483,7 +474,7 @@ class _WeatherStat extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            color: Color(0x99FFFFFF),
+            color: ApplePalette.white60,
             fontSize: 11,
           ),
         ),
@@ -491,7 +482,7 @@ class _WeatherStat extends StatelessWidget {
         Text(
           value,
           style: const TextStyle(
-            color: Color(0xFFFFFFFF),
+            color: ApplePalette.white,
             fontSize: 13.5,
             fontWeight: FontWeight.w600,
           ),

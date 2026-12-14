@@ -1,8 +1,11 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:motor/motor.dart';
+import 'package:plotsfolio/data/portfolio_data.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/app_chrome.dart';
+import 'package:plotsfolio/os/tap_target.dart';
 import 'package:plotsfolio/state/os_state.dart';
-import 'package:plotsfolio/utils/utils.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -55,8 +58,8 @@ class _IosMessagesAppState extends State<IosMessagesApp> {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 240),
-          curve: Curves.easeOut,
+          duration: const Duration(milliseconds: 380),
+          curve: AppleMotions.smooth.toCurve,
         );
       }
     });
@@ -71,7 +74,7 @@ class _IosMessagesAppState extends State<IosMessagesApp> {
 
     final Uri mailUri = Uri(
       scheme: 'mailto',
-      path: 'hello@plotsklapps.dev',
+      path: PortfolioLinks.emailAddress,
       queryParameters: <String, String>{
         'subject': 'Message via Plotsfolio',
         'body': body,
@@ -206,14 +209,14 @@ class _IosMessagesAppState extends State<IosMessagesApp> {
                   icon: CupertinoIcons.at,
                   label: 'X @plotsklapps',
                   onTap: () {
-                    Utils.launchXURL().ignore();
+                    PortfolioLinks.open(PortfolioLinks.x).ignore();
                   },
                 ),
                 _QuickContactChip(
                   icon: CupertinoIcons.chevron_left_slash_chevron_right,
                   label: 'GitHub',
                   onTap: () {
-                    Utils.launchGithubURL().ignore();
+                    PortfolioLinks.open(PortfolioLinks.github).ignore();
                   },
                 ),
               ],
@@ -257,22 +260,20 @@ class _IosMessagesAppState extends State<IosMessagesApp> {
                         ),
                       ),
                     ),
-                    MouseRegion(
-                      cursor: SystemMouseCursors.click,
-                      child: GestureDetector(
-                        onTap: _sendMessage,
-                        child: Container(
-                          width: 30,
-                          height: 30,
-                          decoration: const BoxDecoration(
-                            color: Color(0xFF0A84FF),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            CupertinoIcons.arrow_up,
-                            size: 16,
-                            color: Color(0xFFFFFFFF),
-                          ),
+                    TapTarget(
+                      onTap: _sendMessage,
+                      semanticsLabel: 'Send message',
+                      child: Container(
+                        width: 30,
+                        height: 30,
+                        decoration: const BoxDecoration(
+                          color: ApplePalette.blue,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          CupertinoIcons.arrow_up,
+                          size: 16,
+                          color: ApplePalette.white,
                         ),
                       ),
                     ),
@@ -300,32 +301,29 @@ class _QuickContactChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-          decoration: BoxDecoration(
-            color: const Color(0xFF1E2028),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0x22FFFFFF)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Icon(icon, size: 13, color: const Color(0xFF479EFF)),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: const TextStyle(
-                  color: Color(0xE6FFFFFF),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                ),
+    return TapTarget(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+        decoration: BoxDecoration(
+          color: const Color(0xFF1E2028),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0x22FFFFFF)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(icon, size: 13, color: ApplePalette.blueLight),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: const TextStyle(
+                color: ApplePalette.white90,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

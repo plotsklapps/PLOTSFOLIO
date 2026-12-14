@@ -3,7 +3,9 @@ import 'dart:math' as math;
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/app_chrome.dart';
+import 'package:plotsfolio/os/tap_target.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
 import 'package:plotsfolio/state/os_state.dart';
 import 'package:signals/signals_flutter.dart';
@@ -188,15 +190,13 @@ class _IosClockAppState extends State<IosClockApp> {
                 isIpad: widget.isIpad,
                 accentColor: _clockOrange,
                 trailing: _tab == _ClockTab.alarms
-                    ? MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: GestureDetector(
-                          onTap: _openAddAlarmSheet,
-                          child: const Icon(
-                            CupertinoIcons.plus,
-                            size: 22,
-                            color: _clockOrange,
-                          ),
+                    ? TapTarget(
+                        onTap: _openAddAlarmSheet,
+                        semanticsLabel: 'Add alarm',
+                        child: const Icon(
+                          CupertinoIcons.plus,
+                          size: 22,
+                          color: _clockOrange,
                         ),
                       )
                     : null,
@@ -590,16 +590,13 @@ class _IosClockAppState extends State<IosClockApp> {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    MouseRegion(
-                      cursor: SystemMouseCursors.click,
-                      child: GestureDetector(
-                        onTap: () => setState(() => _showingAddAlarm = false),
-                        child: const Text(
-                          'Cancel',
-                          style: TextStyle(
-                            color: _clockOrange,
-                            fontSize: 15,
-                          ),
+                    TapTarget(
+                      onTap: () => setState(() => _showingAddAlarm = false),
+                      child: const Text(
+                        'Cancel',
+                        style: TextStyle(
+                          color: _clockOrange,
+                          fontSize: 15,
                         ),
                       ),
                     ),
@@ -608,23 +605,20 @@ class _IosClockAppState extends State<IosClockApp> {
                         'Add Alarm',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Color(0xFFFFFFFF),
+                          color: ApplePalette.white,
                           fontSize: 15.5,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
-                    MouseRegion(
-                      cursor: SystemMouseCursors.click,
-                      child: GestureDetector(
-                        onTap: _saveNewAlarm,
-                        child: const Text(
-                          'Save',
-                          style: TextStyle(
-                            color: _clockOrange,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                          ),
+                    TapTarget(
+                      onTap: _saveNewAlarm,
+                      child: const Text(
+                        'Save',
+                        style: TextStyle(
+                          color: _clockOrange,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -718,28 +712,24 @@ class _ClockTabButton extends StatelessWidget {
     final Color color =
         selected ? const Color(0xFFFF9F0A) : const Color(0x88FFFFFF);
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 2),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Icon(icon, size: 22, color: color),
-              const SizedBox(height: 3),
-              Text(
-                label,
-                style: TextStyle(
-                  color: color,
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w500,
-                ),
+    return TapTarget(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 2),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(icon, size: 22, color: color),
+            const SizedBox(height: 3),
+            Text(
+              label,
+              style: TextStyle(
+                color: color,
+                fontSize: 10.5,
+                fontWeight: FontWeight.w500,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -819,24 +809,21 @@ class _TimerPresetPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-          decoration: BoxDecoration(
-            color: const Color(0xFF1C1C1E),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0x26FFFFFF)),
-          ),
-          child: Text(
-            label,
-            style: const TextStyle(
-              color: Color(0xFFFF9F0A),
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-            ),
+    return TapTarget(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+        decoration: BoxDecoration(
+          color: ApplePalette.surfaceDark,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: const Color(0x26FFFFFF)),
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(
+            color: ApplePalette.orange,
+            fontSize: 12.5,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
@@ -884,11 +871,9 @@ class _IosCircleControlButton extends StatelessWidget {
       ),
     );
 
-    if (onTap == null) return button;
-
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(onTap: onTap, child: button),
+    return TapTarget(
+      onTap: onTap,
+      child: button,
     );
   }
 }

@@ -1,12 +1,16 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
+import 'package:plotsfolio/os/tap_target.dart';
 import 'package:plotsfolio/state/os_state.dart';
 
-/// Shared iOS/iPadOS navigation header for in-device apps.
+/// Shared iOS / iPadOS top navigation bar rendered by every built-in mini-app.
+/// Provides a consistent `< Home` back button, centered title, and optional
+/// right-aligned action (such as compose, refresh, or add alarm).
 class IosAppHeader extends StatelessWidget {
   const IosAppHeader({
     required this.title,
     required this.isIpad,
-    this.accentColor = const Color(0xFF0A84FF),
+    this.accentColor = ApplePalette.blue,
     this.trailing,
     this.backLabel = 'Home',
     this.onBack,
@@ -25,37 +29,34 @@ class IosAppHeader extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.fromLTRB(
         14,
+        // Clearance for iPhone Dynamic Island vs. slimmer iPad status bar.
         isIpad ? 40 : 54,
         14,
         10,
       ),
       child: Row(
         children: <Widget>[
-          MouseRegion(
-            cursor: SystemMouseCursors.click,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onBack ?? () => sActiveApp.value = ActiveOsApp.none,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Icon(
-                      CupertinoIcons.chevron_back,
-                      size: 20,
+          TapTarget(
+            onTap: onBack ?? () => sActiveApp.value = ActiveOsApp.none,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Icon(
+                    CupertinoIcons.chevron_back,
+                    size: 20,
+                    color: accentColor,
+                  ),
+                  Text(
+                    backLabel,
+                    style: TextStyle(
                       color: accentColor,
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w500,
                     ),
-                    Text(
-                      backLabel,
-                      style: TextStyle(
-                        color: accentColor,
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -66,7 +67,7 @@ class IosAppHeader extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: Color(0xFFFFFFFF),
+                color: ApplePalette.white,
                 fontSize: 16.5,
                 fontWeight: FontWeight.w600,
               ),

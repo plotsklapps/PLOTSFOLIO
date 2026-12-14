@@ -4,11 +4,16 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plotsfolio/device/device_shell.dart';
 import 'package:plotsfolio/os/apple_os_root.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/universal_scroll_configuration.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
 import 'package:plotsfolio/state/alkmaar_weather.dart';
 import 'package:plotsfolio/state/battery_state.dart';
 
+/// Application entry point.
+///
+/// Starts live background state updaters (Netherlands clock, Alkmaar weather,
+/// and device battery monitoring) before mounting the simulated Apple device.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
@@ -20,6 +25,8 @@ Future<void> main() async {
   runApp(const MainEntry());
 }
 
+/// Root widget configuring the dark studio theme, Apple-first system font
+/// stack, and universal multi-pointer scrolling across all browsers and OSes.
 class MainEntry extends StatelessWidget {
   const MainEntry({super.key});
 
@@ -31,19 +38,12 @@ class MainEntry extends StatelessWidget {
       scrollBehavior: const UniversalScrollBehavior(),
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF050609),
-        fontFamilyFallback: const <String>[
-          '-apple-system',
-          'SF Pro Display',
-          'SF Pro Text',
-          'BlinkMacSystemFont',
-          'Helvetica Neue',
-          'sans-serif',
-        ],
+        scaffoldBackgroundColor: ApplePalette.studioBackground,
+        fontFamilyFallback: ApplePalette.systemFontFallback,
       ),
       home: UniversalScrollConfiguration(
         child: Scaffold(
-          backgroundColor: const Color(0xFF050609),
+          backgroundColor: ApplePalette.studioBackground,
           body: DeviceShell(
             builder: (BuildContext context, DeviceFormFactor formFactor) {
               return AppleOsRoot(formFactor: formFactor);

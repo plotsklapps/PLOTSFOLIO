@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/liquid_glass.dart';
+import 'package:plotsfolio/os/tap_target.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
 import 'package:signals/signals_flutter.dart';
 
@@ -19,23 +21,17 @@ class AmsClockWidget extends SignalWidget {
   Widget build(BuildContext context) {
     final DateTime now = sAlkmaarTime.value;
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Semantics(
-          button: true,
-          label: 'AMS Clock',
-          child: LiquidGlass(
-            blurSigma: 22,
-            tintColor: const Color(0xC2242528),
-            borderOpacity: 0.22,
-            padding: const EdgeInsets.all(8),
-            child: CustomPaint(
-              painter: _AmsClockPainter(time: now),
-              child: const SizedBox.expand(),
-            ),
-          ),
+    return TapTarget(
+      onTap: onTap,
+      semanticsLabel: 'AMS Clock',
+      child: LiquidGlass(
+        blurSigma: 22,
+        tintColor: const Color(0xC2242528),
+        borderOpacity: 0.22,
+        padding: const EdgeInsets.all(8),
+        child: CustomPaint(
+          painter: _AmsClockPainter(time: now),
+          child: const SizedBox.expand(),
         ),
       ),
     );
@@ -167,7 +163,7 @@ class _AmsClockPainter extends CustomPainter {
 
     // Iconic Apple orange second hand + counterweight tail.
     final Paint secondPaint = Paint()
-      ..color = const Color(0xFFFF9F0A)
+      ..color = ApplePalette.orange
       ..strokeWidth = math.max(1.2, radius * 0.025)
       ..strokeCap = StrokeCap.round;
     canvas

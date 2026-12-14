@@ -1,4 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
+import 'package:plotsfolio/os/tap_target.dart';
 import 'package:plotsfolio/state/alkmaar_time.dart';
 import 'package:plotsfolio/state/battery_state.dart';
 import 'package:plotsfolio/state/os_state.dart';
@@ -152,11 +154,10 @@ class _DynamicIsland extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: isLocked ? SystemMouseCursors.basic : SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
+    return TapTarget(
+      onTap: isLocked ? null : onTap,
+      semanticsLabel: isLocked ? null : 'Lock device',
+      child: Container(
           width: 116,
           height: 31,
           decoration: BoxDecoration(
@@ -221,7 +222,6 @@ class _DynamicIsland extends StatelessWidget {
             ],
           ),
         ),
-      ),
     );
   }
 }
@@ -233,35 +233,33 @@ class _LockButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          decoration: BoxDecoration(
-            color: const Color(0x26FFFFFF),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: const Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Icon(
-                CupertinoIcons.lock_fill,
-                size: 10.5,
-                color: Color(0xE6FFFFFF),
+    return TapTarget(
+      onTap: onTap,
+      semanticsLabel: 'Lock device',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: const Color(0x26FFFFFF),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(
+              CupertinoIcons.lock_fill,
+              size: 10.5,
+              color: ApplePalette.white90,
+            ),
+            SizedBox(width: 4),
+            Text(
+              'Lock',
+              style: TextStyle(
+                color: ApplePalette.white90,
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
               ),
-              SizedBox(width: 4),
-              Text(
-                'Lock',
-                style: TextStyle(
-                  color: Color(0xE6FFFFFF),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

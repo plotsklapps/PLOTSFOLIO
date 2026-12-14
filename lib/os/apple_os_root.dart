@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:motor/motor.dart';
 import 'package:plotsfolio/device/device_shell.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 import 'package:plotsfolio/os/apps/calculator_app.dart';
 import 'package:plotsfolio/os/apps/clock_app.dart';
 import 'package:plotsfolio/os/apps/info_apps.dart';
@@ -12,9 +14,39 @@ import 'package:plotsfolio/os/status_bar.dart';
 import 'package:plotsfolio/state/os_state.dart';
 import 'package:signals/signals_flutter.dart';
 
+/// Shared `motor` tracks for orchestrating Home Screen unlock and app
+/// open/close spring animations on single tickers.
+final Track<double> _homeScaleTrack = Track<double>(
+  const SingleMotionConverter(),
+  initial: 0.94,
+  motion: AppleMotions.smooth,
+  debugLabel: 'homeScale',
+);
+final Track<double> _homeOpacityTrack = Track<double>(
+  const SingleMotionConverter(),
+  initial: 0,
+  motion: AppleMotions.smooth,
+  debugLabel: 'homeOpacity',
+);
+final Track<double> _appScaleTrack = Track<double>(
+  const SingleMotionConverter(),
+  initial: 0.90,
+  motion: AppleMotions.snappy,
+  debugLabel: 'appScale',
+);
+final Track<double> _appOpacityTrack = Track<double>(
+  const SingleMotionConverter(),
+  initial: 0,
+  motion: AppleMotions.snappy,
+  debugLabel: 'appOpacity',
+);
+
 /// Root OS surface mounted inside [DeviceShell] that coordinates the dark
 /// iOS 26 wallpaper, Lock Screen, Home Screen, open mini-apps, and status bar.
-class AppleOsRoot extends SignalWidget {
+///
+/// All OS transitions (unlocking, Home Screen scale-in, and launching/closing
+/// apps) are driven by `motor` physics springs.
+class AppleOsRoot extends SignalStatefulWidget {
   const AppleOsRoot({
     required this.formFactor,
     super.key,
@@ -23,54 +55,108 @@ class AppleOsRoot extends SignalWidget {
   final DeviceFormFactor formFactor;
 
   @override
+  State<AppleOsRoot> createState() => _AppleOsRootState();
+}
+
+class _AppleOsRootState extends State<AppleOsRoot> {
+  /// Retains the most recently opened app while its exit spring plays out so
+  /// closing an app animates smoothly back into the Home Screen.
+  ActiveOsApp _displayedApp = ActiveOsApp.none;
+
+  @override
   Widget build(BuildContext context) {
-    final bool isIpad = formFactor == DeviceFormFactor.ipadMini8;
+    final bool isIpad = widget.formFactor == DeviceFormFactor.ipadMini8;
     final bool isLocked = sIsLocked.value;
     final ActiveOsApp activeApp = sActiveApp.value;
+    final bool appIsOpen = activeApp != ActiveOsApp.none;
+
+    if (appIsOpen) {
+      _displayedApp = activeApp;
+    }
 
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
         // Persistent sculpted iOS 26 dark wave wallpaper.
-        IosWallpaper(dimmed: !isLocked && activeApp != ActiveOsApp.none),
+        IosWallpaper(dimmed: !isLocked && appIsOpen),
 
-        // Home Screen layer (gently scales in when unlocking).
-        AnimatedScale(
-          scale: isLocked ? 0.94 : 1.0,
-          duration: const Duration(milliseconds: 380),
-          curve: Curves.easeOutCubic,
-          child: AnimatedOpacity(
-            opacity: isLocked ? 0.0 : 1.0,
-            duration: const Duration(milliseconds: 300),
-            child: IgnorePointer(
-              ignoring: isLocked || activeApp != ActiveOsApp.none,
-              child: AppleHomeScreen(isIpad: isIpad),
-            ),
-          ),
-        ),
-
-        // In-device App Host overlay with iOS spring-like zoom transition.
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 260),
-          switchInCurve: Curves.easeOutCubic,
-          switchOutCurve: Curves.easeInCubic,
-          transitionBuilder: (Widget child, Animation<double> animation) {
-            return FadeTransition(
-              opacity: animation,
-              child: ScaleTransition(
-                scale: Tween<double>(begin: 0.92, end: 1).animate(animation),
+        // Home Screen layer: springs smoothly up in scale & opacity on unlock.
+        TrackBuilder(
+          debugLabel: 'HomeScreenUnlock',
+          animations: <TrackAnimation<Object>>[
+            _homeScaleTrack(<TrackStep<double>>[
+              TrackStep<double>.to(isLocked ? 0.94 : 1),
+            ]),
+            _homeOpacityTrack(<TrackStep<double>>[
+              TrackStep<double>.to(isLocked ? 0 : 1),
+            ]),
+          ],
+          builder: (
+            BuildContext context,
+            TrackValueReader value,
+            Widget? child,
+          ) {
+            return Transform.scale(
+              scale: value(_homeScaleTrack),
+              child: Opacity(
+                opacity: value(_homeOpacityTrack).clamp(0, 1),
                 child: child,
               ),
             );
           },
-          child: _buildActiveApp(activeApp, isIpad),
+          child: IgnorePointer(
+            ignoring: isLocked || appIsOpen,
+            child: AppleHomeScreen(isIpad: isIpad),
+          ),
         ),
 
-        // Lock Screen layer (slides & fades smoothly upward on unlock).
-        AnimatedSlide(
-          offset: isLocked ? Offset.zero : const Offset(0, -1),
-          duration: const Duration(milliseconds: 420),
-          curve: Curves.easeInOutCubic,
+        // In-device App Host: springs open from 90% -> 100% scale & fades in,
+        // and reverses smoothly back out when returning Home.
+        TrackBuilder(
+          debugLabel: 'AppHostTransition',
+          animations: <TrackAnimation<Object>>[
+            _appScaleTrack(<TrackStep<double>>[
+              TrackStep<double>.to(appIsOpen ? 1 : 0.90),
+            ]),
+            _appOpacityTrack(<TrackStep<double>>[
+              TrackStep<double>.to(appIsOpen ? 1 : 0),
+            ]),
+          ],
+          builder: (
+            BuildContext context,
+            TrackValueReader value,
+            Widget? child,
+          ) {
+            final double opacity = value(_appOpacityTrack).clamp(0, 1);
+            if (_displayedApp == ActiveOsApp.none ||
+                (!appIsOpen && opacity <= 0.01)) {
+              return const SizedBox.shrink();
+            }
+
+            return IgnorePointer(
+              ignoring: !appIsOpen,
+              child: Opacity(
+                opacity: opacity,
+                child: Transform.scale(
+                  scale: value(_appScaleTrack),
+                  child: _buildActiveApp(_displayedApp, isIpad),
+                ),
+              ),
+            );
+          },
+        ),
+
+        // Lock Screen layer: slides upward off-screen via Cupertino spring.
+        SingleMotionBuilder(
+          debugLabel: 'LockScreenSlide',
+          value: isLocked ? 0 : -1,
+          motion: AppleMotions.smooth,
+          builder: (BuildContext context, double offsetY, Widget? child) {
+            return FractionalTranslation(
+              translation: Offset(0, offsetY),
+              child: child,
+            );
+          },
           child: IgnorePointer(
             ignoring: !isLocked,
             child: AppleLockScreen(
@@ -81,7 +167,7 @@ class AppleOsRoot extends SignalWidget {
           ),
         ),
 
-        // Persistent iOS / iPadOS Status Bar (and Dynamic Island on iPhone Air).
+        // Persistent iOS / iPadOS Status Bar (and Dynamic Island on iPhone).
         Positioned(
           top: 0,
           left: 0,

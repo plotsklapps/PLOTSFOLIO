@@ -98,10 +98,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(sIsLocked.value, isFalse);
 
-    // Re-lock and verify Lock Screen returns to exact original Y position.
+    // Re-lock and allow the CupertinoMotion spring to settle completely.
     sIsLocked.value = true;
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(seconds: 1));
 
     final double relockedPillY =
         tester.getTopLeft(find.text("Jeremy's iPhone Air · Alkmaar, NL")).dy;

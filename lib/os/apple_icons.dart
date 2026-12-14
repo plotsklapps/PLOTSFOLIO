@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:motor/motor.dart';
+import 'package:plotsfolio/os/apple_palette.dart';
 
 /// Supported handcrafted Apple-style app icons.
 enum AppleIconKind {
@@ -42,10 +44,17 @@ class _AppleAppIconState extends State<AppleAppIcon> {
 
   @override
   Widget build(BuildContext context) {
-    final Widget squircle = AnimatedScale(
-      scale: _pressed ? 0.90 : 1.0,
-      duration: const Duration(milliseconds: 110),
-      curve: Curves.easeOutCubic,
+    // Tactile Apple spring press feedback driven by `motor`.
+    final Widget squircle = SingleMotionBuilder(
+      debugLabel: 'AppIconPress',
+      value: _pressed ? 0.90 : 1,
+      motion: AppleMotions.press,
+      builder: (BuildContext context, double scale, Widget? child) {
+        return Transform.scale(
+          scale: scale,
+          child: child,
+        );
+      },
       child: SizedBox(
         width: widget.size,
         height: widget.size,
