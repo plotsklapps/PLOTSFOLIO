@@ -33,11 +33,10 @@ class XGalleryPost {
   String? get coverImageUrl => mediaUrls.isNotEmpty ? mediaUrls.first : null;
 }
 
-/// Firestore REST endpoint for the public read-only `x_posts` collection.
-final Uri _firestorePostsUri = Uri.parse(
-  'https://firestore.googleapis.com/v1/projects/plotsklapps-dev'
-  '/databases/(default)/documents/x_posts?pageSize=100',
-);
+/// Base Firestore REST endpoint for the public read-only `x_posts` collection.
+const String _firestorePostsBaseUrl =
+    'https://firestore.googleapis.com/v1/projects/plotsklapps-dev'
+    '/databases/(default)/documents/x_posts';
 
 /// Synced `@plotsklapps` posts displayed inside the Apple Photos app.
 final Signal<List<XGalleryPost>> sGalleryPosts = signal<List<XGalleryPost>>(
@@ -72,32 +71,43 @@ Future<void> fetchGalleryPosts() async {
   sGalleryError.value = null;
 
   try {
-    final http.Response response = await http.get(_firestorePostsUri);
-    if (response.statusCode != 200) {
-      sGalleryError.value =
-          'Could not load posts (HTTP ${response.statusCode})';
-      return;
-    }
-
-    final Object? decoded = jsonDecode(response.body);
-    if (decoded is! Map<String, Object?>) {
-      sGalleryPosts.value = const <XGalleryPost>[];
-      return;
-    }
-
-    final Object? rawDocs = decoded['documents'];
-    if (rawDocs is! List<Object?>) {
-      sGalleryPosts.value = const <XGalleryPost>[];
-      return;
-    }
-
     final List<XGalleryPost> parsed = <XGalleryPost>[];
-    for (final Object? entry in rawDocs) {
-      final XGalleryPost? post = _parseFirestoreDocument(entry);
-      if (post != null) {
-        parsed.add(post);
+    String? pageToken;
+
+    // Paginate through Firestore REST results so full backfills (>100 posts)
+    // all load cleanly into the Apple Photos gallery.
+    do {
+      final Uri uri = Uri.parse(_firestorePostsBaseUrl).replace(
+        queryParameters: <String, String>{
+          'pageSize': '300',
+          if (pageToken != null) 'pageToken': pageToken,
+        },
+      );
+      final http.Response response = await http.get(uri);
+      if (response.statusCode != 200) {
+        sGalleryError.value =
+            'Could not load posts (HTTP ${response.statusCode})';
+        return;
       }
-    }
+
+      final Object? decoded = jsonDecode(response.body);
+      if (decoded is! Map<String, Object?>) break;
+
+      final Object? rawDocs = decoded['documents'];
+      if (rawDocs is List<Object?>) {
+        for (final Object? entry in rawDocs) {
+          final XGalleryPost? post = _parseFirestoreDocument(entry);
+          if (post != null) {
+            parsed.add(post);
+          }
+        }
+      }
+
+      final Object? nextToken = decoded['nextPageToken'];
+      pageToken = nextToken is String && nextToken.isNotEmpty
+          ? nextToken
+          : null;
+    } while (pageToken != null);
 
     // Newest posts first, just like the Apple Photos Library / Recents view.
     parsed.sort(

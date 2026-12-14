@@ -8,7 +8,8 @@
 // Optional environment variables:
 //   - X_USERNAME               : Defaults to "plotsklapps"
 //   - TWEET_URL                : Optional single X post URL to import on demand
-//   - MAX_RESULTS              : Number of recent posts to fetch (5..100, default 20)
+//   - BACKFILL_ALL             : "true" to paginate back through full history
+//   - MAX_POSTS                : Safety cap on total posts fetched (default 500)
 
 import crypto from 'node:crypto';
 
@@ -16,9 +17,10 @@ const X_BEARER_TOKEN = process.env.X_BEARER_TOKEN?.trim();
 const SERVICE_ACCOUNT_RAW = process.env.FIREBASE_SERVICE_ACCOUNT?.trim();
 const X_USERNAME = (process.env.X_USERNAME || 'plotsklapps').trim();
 const TWEET_URL = (process.env.TWEET_URL || '').trim();
-const MAX_RESULTS = Math.min(
-  100,
-  Math.max(5, Number.parseInt(process.env.MAX_RESULTS || '20', 10) || 20),
+const BACKFILL_ALL = (process.env.BACKFILL_ALL || 'false').toLowerCase() === 'true';
+const MAX_POSTS = Math.min(
+  3200,
+  Math.max(5, Number.parseInt(process.env.MAX_POSTS || '500', 10) || 500),
 );
 
 if (!X_BEARER_TOKEN) {
@@ -80,27 +82,39 @@ async function getGoogleAccessToken() {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Firestore helpers (read latest stored tweet ID & upsert post documents)
+// 2. Firestore helpers (paginate all stored IDs & upsert post documents)
 // ---------------------------------------------------------------------------
 async function getLatestStoredTweetId(accessToken) {
-  const res = await fetch(`${FIRESTORE_BASE}/x_posts?pageSize=100`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
-  if (!res.ok) {
-    // Collection may not exist yet on first run.
-    return null;
-  }
-  const data = await res.json();
-  const docs = data.documents || [];
   let maxId = null;
-  for (const doc of docs) {
-    const id = doc.name?.split('/').pop();
-    if (id && /^\d+$/.test(id)) {
-      if (maxId === null || BigInt(id) > BigInt(maxId)) {
-        maxId = id;
+  let pageToken = null;
+
+  do {
+    const params = new URLSearchParams({
+      pageSize: '300',
+      'mask.fieldPaths': 'id',
+    });
+    if (pageToken) params.set('pageToken', pageToken);
+
+    const res = await fetch(`${FIRESTORE_BASE}/x_posts?${params.toString()}`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    if (!res.ok) {
+      // Collection may not exist yet on first run.
+      return maxId;
+    }
+    const data = await res.json();
+    const docs = data.documents || [];
+    for (const doc of docs) {
+      const id = doc.name?.split('/').pop();
+      if (id && /^\d+$/.test(id)) {
+        if (maxId === null || BigInt(id) > BigInt(maxId)) {
+          maxId = id;
+        }
       }
     }
-  }
+    pageToken = data.nextPageToken || null;
+  } while (pageToken);
+
   return maxId;
 }
 
@@ -140,7 +154,7 @@ async function upsertPostToFirestore(accessToken, post) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. X API v2 helpers (Bearer Token auth)
+// 3. X API v2 helpers (Bearer Token auth + full pagination)
 // ---------------------------------------------------------------------------
 async function xFetch(pathAndQuery) {
   const res = await fetch(`https://api.x.com/2/${pathAndQuery}`, {
@@ -193,7 +207,7 @@ async function main() {
   const postsToSave = [];
 
   if (TWEET_URL) {
-    // On-demand single post import from a pasted X URL.
+    // Mode A: On-demand single post import from a pasted X URL.
     const tweetId = extractTweetIdFromUrl(TWEET_URL);
     if (!tweetId) {
       throw new Error(`Could not find a tweet ID in TWEET_URL: ${TWEET_URL}`);
@@ -211,34 +225,61 @@ async function main() {
       postsToSave.push(normalizeTweet(data.data, mediaByKey, X_USERNAME));
     }
   } else {
-    // Incremental timeline sync for @plotsklapps (only new posts via since_id).
+    // Mode B: Timeline sync (one-time full backfill OR daily incremental).
     const userRes = await xFetch(`users/by/username/${X_USERNAME}`);
     const userId = userRes.data?.id;
     if (!userId) {
       throw new Error(`Could not resolve X user ID for @${X_USERNAME}`);
     }
 
-    const sinceId = await getLatestStoredTweetId(accessToken);
-    const params = new URLSearchParams({
-      max_results: String(MAX_RESULTS),
-      exclude: 'retweets,replies',
-      expansions: 'attachments.media_keys',
-      'media.fields': 'url,preview_image_url,type',
-      'tweet.fields': 'created_at,text,public_metrics',
-    });
-    if (sinceId) {
-      params.set('since_id', sinceId);
-      console.log(`Fetching new @${X_USERNAME} posts since tweet ${sinceId}...`);
+    const sinceId = BACKFILL_ALL ? null : await getLatestStoredTweetId(accessToken);
+    if (BACKFILL_ALL) {
+      console.log(
+        `Backfill mode: fetching @${X_USERNAME} history (safety cap: ${MAX_POSTS} posts)...`,
+      );
+    } else if (sinceId) {
+      console.log(`Incremental sync: fetching new @${X_USERNAME} posts since ${sinceId}...`);
     } else {
-      console.log(`Initial sync: fetching latest ${MAX_RESULTS} @${X_USERNAME} posts...`);
+      console.log(`Initial sync: fetching up to ${MAX_POSTS} @${X_USERNAME} posts...`);
     }
 
-    const timeline = await xFetch(`users/${userId}/tweets?${params.toString()}`);
-    const mediaByKey = new Map(
-      (timeline.includes?.media || []).map((m) => [m.media_key, m]),
-    );
-    for (const tweet of timeline.data || []) {
-      postsToSave.push(normalizeTweet(tweet, mediaByKey, X_USERNAME));
+    let nextToken = null;
+    let page = 0;
+
+    while (postsToSave.length < MAX_POSTS) {
+      page += 1;
+      const remaining = MAX_POSTS - postsToSave.length;
+      const pageSize = Math.min(100, Math.max(5, remaining));
+
+      const params = new URLSearchParams({
+        max_results: String(pageSize),
+        exclude: 'retweets,replies',
+        expansions: 'attachments.media_keys',
+        'media.fields': 'url,preview_image_url,type',
+        'tweet.fields': 'created_at,text,public_metrics',
+      });
+      if (sinceId) params.set('since_id', sinceId);
+      if (nextToken) params.set('pagination_token', nextToken);
+
+      const timeline = await xFetch(`users/${userId}/tweets?${params.toString()}`);
+      const tweets = timeline.data || [];
+      const mediaByKey = new Map(
+        (timeline.includes?.media || []).map((m) => [m.media_key, m]),
+      );
+
+      for (const tweet of tweets) {
+        if (postsToSave.length >= MAX_POSTS) break;
+        postsToSave.push(normalizeTweet(tweet, mediaByKey, X_USERNAME));
+      }
+
+      console.log(
+        `Page ${page}: fetched ${tweets.length} post(s) (running total: ${postsToSave.length}).`,
+      );
+
+      nextToken = timeline.meta?.next_token || null;
+      // Stop when X has no older pages, or during daily incremental sync once
+      // a single page finishes unless there are more new posts.
+      if (!nextToken || tweets.length === 0) break;
     }
   }
 

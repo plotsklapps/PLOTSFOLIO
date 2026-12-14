@@ -1,20 +1,27 @@
 name: Sync X Posts to Firestore
 
 on:
-  # Runs once a day at 08:00 UTC to import any new @plotsklapps posts.
+  # Runs once a day at 08:00 UTC to incrementally import only new @plotsklapps posts.
   schedule:
     - cron: '0 8 * * *'
-  # Manual trigger in GitHub Actions (optionally paste a single X post URL).
+  # Manual trigger in GitHub Actions (for one-time full backfill or single URL import).
   workflow_dispatch:
     inputs:
+      backfill_all:
+        description: 'One-time full history backfill (paginates all the way back to your first post)'
+        type: boolean
+        required: false
+        default: false
+      max_posts:
+        description: 'Safety cap on max posts to fetch (5-3200; protects your X pay-per-use credits)'
+        type: string
+        required: false
+        default: '500'
       tweet_url:
-        description: 'Optional: paste a specific x.com/plotsklapps/status/... URL to import just that post'
+        description: 'Optional: paste a single x.com/plotsklapps/status/... URL to import just that post'
+        type: string
         required: false
         default: ''
-      max_results:
-        description: 'How many recent posts to check on timeline sync (5-100)'
-        required: false
-        default: '20'
 
 jobs:
   sync:
@@ -33,6 +40,7 @@ jobs:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           X_USERNAME: plotsklapps
+          BACKFILL_ALL: ${{ github.event.inputs.backfill_all || 'false' }}
+          MAX_POSTS: ${{ github.event.inputs.max_posts || '100' }}
           TWEET_URL: ${{ github.event.inputs.tweet_url }}
-          MAX_RESULTS: ${{ github.event.inputs.max_results || '20' }}
         run: node .github/scripts/sync_x_posts.mjs
