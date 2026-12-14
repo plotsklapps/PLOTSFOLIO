@@ -96,10 +96,14 @@ class _IosPhotosAppState extends State<IosPhotosApp> {
   Widget build(BuildContext context) {
     final List<XGalleryPost> allPosts = sGalleryPosts.value;
     final bool isLoading = sGalleryLoading.value;
+    final bool isLoadingMore = sGalleryLoadingMore.value;
+    final bool hasMore = sGalleryHasMore.value;
     final String? error = sGalleryError.value;
     final List<XGalleryPost> visiblePosts = _filteredPosts(allPosts);
     final bool lightboxOpen =
         _selectedIndex != null && visiblePosts.isNotEmpty;
+    final String itemWord =
+        visiblePosts.length == 1 && !hasMore ? 'Item' : 'Items';
 
     return ColoredBox(
       color: ApplePalette.oledBlack,
@@ -158,8 +162,7 @@ class _IosPhotosAppState extends State<IosPhotosApp> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '${visiblePosts.length} '
-                      '${visiblePosts.length == 1 ? 'Item' : 'Items'}',
+                      '${visiblePosts.length}${hasMore ? '+' : ''} $itemWord',
                       style: const TextStyle(
                         color: ApplePalette.white60,
                         fontSize: 12.5,
@@ -174,6 +177,8 @@ class _IosPhotosAppState extends State<IosPhotosApp> {
                   visiblePosts: visiblePosts,
                   allCount: allPosts.length,
                   isLoading: isLoading,
+                  isLoadingMore: isLoadingMore,
+                  hasMore: hasMore,
                   error: error,
                 ),
               ),
@@ -240,6 +245,10 @@ class _IosPhotosAppState extends State<IosPhotosApp> {
                           _selectedIndex = i;
                           _lastViewedIndex = i;
                         });
+                        // Prefetch the next page when swiping near the end.
+                        if (hasMore && i >= visiblePosts.length - 5) {
+                          loadMoreGalleryPosts().ignore();
+                        }
                       },
                       onClose: _closeLightbox,
                     ),
@@ -257,6 +266,8 @@ class _IosPhotosAppState extends State<IosPhotosApp> {
     required List<XGalleryPost> visiblePosts,
     required int allCount,
     required bool isLoading,
+    required bool isLoadingMore,
+    required bool hasMore,
     required String? error,
   }) {
     if (isLoading && allCount == 0) {
@@ -352,27 +363,73 @@ class _IosPhotosAppState extends State<IosPhotosApp> {
       );
     }
 
-    // Apple Photos tight square grid (3 columns on iPhone, 5 on iPad).
-    return GridView.builder(
-      padding: EdgeInsets.fromLTRB(
-        widget.isIpad ? 12 : 2,
-        0,
-        widget.isIpad ? 12 : 2,
-        92,
-      ),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: widget.isIpad ? 5 : 3,
-        crossAxisSpacing: widget.isIpad ? 3 : 2,
-        mainAxisSpacing: widget.isIpad ? 3 : 2,
-      ),
-      itemCount: visiblePosts.length,
-      itemBuilder: (BuildContext context, int index) {
-        final XGalleryPost post = visiblePosts[index];
-        return _PhotoGridTile(
-          post: post,
-          onTap: () => _openLightbox(index),
-        );
+    // Apple Photos tight square grid (3 columns on iPhone, 5 on iPad) with
+    // automatic infinite-scroll lazy loading when approaching the bottom.
+    return NotificationListener<ScrollNotification>(
+      onNotification: (ScrollNotification notification) {
+        if (hasMore &&
+            !isLoadingMore &&
+            notification.metrics.pixels >=
+                notification.metrics.maxScrollExtent - 320) {
+          loadMoreGalleryPosts().ignore();
+        }
+        return false;
       },
+      child: CustomScrollView(
+        slivers: <Widget>[
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              widget.isIpad ? 12 : 2,
+              0,
+              widget.isIpad ? 12 : 2,
+              hasMore || isLoadingMore ? 16 : 92,
+            ),
+            sliver: SliverGrid(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: widget.isIpad ? 5 : 3,
+                crossAxisSpacing: widget.isIpad ? 3 : 2,
+                mainAxisSpacing: widget.isIpad ? 3 : 2,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                (BuildContext context, int index) {
+                  final XGalleryPost post = visiblePosts[index];
+                  return _PhotoGridTile(
+                    post: post,
+                    onTap: () => _openLightbox(index),
+                  );
+                },
+                childCount: visiblePosts.length,
+              ),
+            ),
+          ),
+          if (hasMore || isLoadingMore)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(0, 8, 0, 96),
+                child: Center(
+                  child: isLoadingMore
+                      ? const CupertinoActivityIndicator(
+                          radius: 11,
+                          color: ApplePalette.white60,
+                        )
+                      : TapTarget(
+                          onTap: () {
+                            loadMoreGalleryPosts().ignore();
+                          },
+                          child: const Text(
+                            'Load older posts',
+                            style: TextStyle(
+                              color: ApplePalette.blueLight,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
