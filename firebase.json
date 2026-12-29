@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "build/web",
+    "public": "dist",
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -24,6 +24,15 @@
           {
             "key": "Referrer-Policy",
             "value": "strict-origin-when-cross-origin"
+          }
+        ]
+      },
+      {
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
           }
         ]
       },
@@ -56,24 +65,5 @@
         "destination": "/index.html"
       }
     ]
-  },
-  "flutter": {
-    "platforms": {
-      "android": {
-        "default": {
-          "projectId": "plotsklapps-dev",
-          "appId": "1:710120338502:android:93704a8e6fdfa2d7594647",
-          "fileOutput": "android/app/google-services.json"
-        }
-      },
-      "dart": {
-        "lib/firebase_options.dart": {
-          "projectId": "plotsklapps-dev",
-          "configurations": {
-            "web": "1:710120338502:web:be309e0d59ee4daf594647"
-          }
-        }
-      }
-    }
   }
 }

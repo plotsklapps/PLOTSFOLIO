@@ -1,0 +1,17 @@
+{
+  "name": "plotsfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive iPhone Air & iPad mini 8 developer portfolio of Jeremy Huchshorn (plotsklapps) — pure HTML, CSS & TypeScript.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}

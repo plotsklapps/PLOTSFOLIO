@@ -1,0 +1,464 @@
+/* ==========================================================================
+   Studio Backdrop, Titanium iPhone Air & Forced-Landscape iPad mini 8 Shell
+   ========================================================================== */
+
+#app {
+  width: 100%;
+  height: 100dvh;
+}
+
+.studio-stage {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse 115% 115% at 50% 35%,
+    #151925 0%,
+    #0a0c12 58%,
+    #040508 100%
+  );
+  overflow: hidden;
+}
+
+.device-frame {
+  position: relative;
+  transform: scale(var(--device-scale, 1));
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Titanium hardware shell — iPhone Air (413 x 872) */
+.device-frame--iphone {
+  width: 413px;
+  height: 872px;
+}
+
+.device-frame--iphone .device-bezel {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  border-radius: 56px;
+  background: linear-gradient(
+    145deg,
+    #666b77 0%,
+    #2d313a 22%,
+    #191c22 55%,
+    #3d424e 82%,
+    #6b707d 100%
+  );
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.24),
+    inset 0 0 0 4px #0b0c10,
+    0 34px 90px rgba(0, 0, 0, 0.72),
+    0 8px 26px rgba(0, 0, 0, 0.55);
+}
+
+.device-frame--iphone .device-screen {
+  border-radius: 46px;
+}
+
+/* Side hardware buttons on iPhone Air */
+.device-side-btn {
+  display: none;
+  position: absolute;
+  width: 3px;
+  background: linear-gradient(180deg, #5e636f, #2b2f38, #5c616d);
+  border-radius: 2px;
+}
+
+.device-frame--iphone .device-side-btn {
+  display: block;
+}
+
+.device-side-btn--left-1 {
+  left: -3px;
+  top: 138px;
+  height: 28px;
+}
+
+.device-side-btn--left-2 {
+  left: -3px;
+  top: 186px;
+  height: 54px;
+}
+
+.device-side-btn--left-3 {
+  left: -3px;
+  top: 252px;
+  height: 54px;
+}
+
+.device-side-btn--right {
+  right: -3px;
+  top: 204px;
+  height: 82px;
+}
+
+/* Titanium hardware shell — Forced-Landscape iPad mini 8 (1153 x 764) */
+.device-frame--ipad {
+  width: 1153px;
+  height: 764px;
+}
+
+.device-frame--ipad .device-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 15px;
+  border-radius: 36px;
+  background: linear-gradient(
+    145deg,
+    #525763 0%,
+    #252830 24%,
+    #14161b 55%,
+    #353944 84%,
+    #5b606d 100%
+  );
+  box-shadow:
+    inset 0 0 0 1.4px rgba(255, 255, 255, 0.2),
+    inset 0 0 0 4.5px #07080b,
+    0 40px 100px rgba(0, 0, 0, 0.78),
+    0 10px 30px rgba(0, 0, 0, 0.58);
+}
+
+.device-frame--ipad .device-screen {
+  border-radius: 23px;
+}
+
+/* Top hardware buttons & landscape webcam dot on iPad mini 8 */
+.device-top-btn {
+  display: none;
+  position: absolute;
+  top: -3px;
+  height: 3px;
+  background: linear-gradient(90deg, #5e636f, #2b2f38, #5c616d);
+  border-radius: 2px;
+}
+
+.device-frame--ipad .device-top-btn {
+  display: block;
+}
+
+.device-top-btn--1 {
+  left: 98px;
+  width: 44px;
+}
+
+.device-top-btn--2 {
+  left: 154px;
+  width: 44px;
+}
+
+.device-top-btn--power {
+  right: 88px;
+  width: 66px;
+}
+
+.ipad-camera-dot {
+  display: none;
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2d3e5e, #0a0d14 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  z-index: 5;
+}
+
+.device-frame--ipad .ipad-camera-dot {
+  display: block;
+}
+
+/* Inner glass display surface */
+.device-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080a12;
+  isolation: isolate;
+}
+
+/* Native sculpted dark wave wallpaper */
+.ios-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ios-wallpaper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.ios-wallpaper.is-dimmed::after {
+  opacity: 1;
+}
+
+.ios-wallpaper-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Stacked OS layers (GPU composited for zero-jank 120Hz transitions) */
+.os-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.os-home {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform 460ms var(--spring-smooth),
+    opacity 360ms ease;
+}
+
+.os-home.is-unlocked {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.os-home.has-open-app {
+  transform: scale(0.965);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.os-lock {
+  z-index: 2;
+  transform: translate3d(0, -102%, 0);
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  will-change: transform, opacity;
+  transition:
+    transform 460ms var(--spring-smooth),
+    opacity 320ms ease;
+}
+
+.os-lock.is-locked {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.os-app-host {
+  z-index: 3;
+  transform: scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform 380ms var(--spring-snappy),
+    opacity 240ms ease;
+}
+
+.os-app-host.is-open {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.app-host-content {
+  position: absolute;
+  inset: 0;
+}
+
+.app-home-bar-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  z-index: 10;
+}
+
+/* Status bar (always above Lock, Home, and Open Apps) */
+.os-status-bar-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--white);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-bar--iphone {
+  height: 52px;
+  padding: 0 24px;
+  font-size: 14px;
+}
+
+.status-bar--ipad {
+  height: 36px;
+  padding: 0 22px;
+  font-size: 13px;
+}
+
+.sb-left,
+.sb-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sb-date {
+  opacity: 0.88;
+  font-weight: 500;
+}
+
+.sb-loc {
+  width: 11px;
+  height: 11px;
+  display: inline-flex;
+  opacity: 0.9;
+}
+
+.sb-signal {
+  width: 16px;
+  height: 12px;
+  display: inline-flex;
+}
+
+.sb-wifi {
+  width: 15px;
+  height: 12px;
+  display: inline-flex;
+}
+
+.sb-bat-pct {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.sb-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+}
+
+.sb-battery-shell {
+  width: 24px;
+  height: 12px;
+  padding: 1.5px;
+  border-radius: 3.5px;
+  border: 1.2px solid rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: stretch;
+}
+
+.sb-battery-fill {
+  height: 100%;
+  border-radius: 1.5px;
+  transition: width 300ms ease;
+}
+
+.sb-battery-cap {
+  width: 1.8px;
+  height: 4.5px;
+  border-radius: 0 1px 1px 0;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* iPhone Air Dynamic Island */
+.dynamic-island {
+  pointer-events: auto;
+  width: 112px;
+  height: 32px;
+  border-radius: 20px;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 11px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 200ms var(--spring-snappy);
+}
+
+.dynamic-island:active {
+  transform: scale(0.95);
+}
+
+.di-camera {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #28467a, #0a1020 65%, #000);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* iPad mini 8 Lock pill in status bar */
+.sb-lock-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  margin-right: 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--white-90);
+  transition: transform 180ms var(--spring-snappy), background 180ms ease;
+}
+
+.sb-lock-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sb-lock-pill:active {
+  transform: scale(0.94);
+}
+
+.sb-lock-icon {
+  width: 10px;
+  height: 10px;
+  display: inline-flex;
+}
+
+/* Shared bottom home indicator bar */
+.home-indicator {
+  width: 136px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.88);
+  display: block;
+}
+
+.device-frame--ipad .home-indicator {
+  width: 240px;
+}
