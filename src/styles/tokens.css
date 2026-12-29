@@ -87,6 +87,29 @@ a {
   border: 0;
 }
 
+/* Semantic static fallback shell (replaced on boot, styled without inline CSS) */
+.seo-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  color: #f5f5f7;
+  line-height: 1.6;
+}
+
+.seo-shell a {
+  color: var(--apple-blue);
+}
+
+.seo-preview {
+  margin: 24px 0;
+}
+
+.seo-preview img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
 input,
 textarea {
   user-select: text;

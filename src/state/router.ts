@@ -15,24 +15,23 @@ const ROUTES: readonly RouteMeta[] = [
     path: '/',
     app: 'none',
     locked: true,
-    title:
-      'Jeremy Huchshorn (plotsklapps) — Flutter & Dart Developer | GYMPLY, TRDLTOOL & TODAILY',
+    title: 'Jeremy Huchshorn (plotsklapps) — Flutter & Dart Developer',
     description:
-      'Interactive developer portfolio of Jeremy Huchshorn (plotsklapps) from Alkmaar, The Netherlands. Explore an interactive iPhone Air & iPad mini showcasing GYMPLY, TRDLTOOL, TODAILY, live Alkmaar weather, and X posts.',
+      'Interactive iPhone & iPad portfolio of Jeremy Huchshorn (plotsklapps), Flutter & Dart developer from Alkmaar. Creator of GYMPLY, TRDLTOOL & TODAILY.',
   },
   {
     path: '/home',
     app: 'none',
     locked: false,
-    title: 'Jeremy Huchshorn (plotsklapps) — Interactive Portfolio Home',
+    title: 'Jeremy Huchshorn (plotsklapps) — Portfolio Home',
     description:
-      'Home Screen of Jeremy Huchshorn (plotsklapps) — indie Flutter & Dart developer from Alkmaar, NL. Explore About, Projects, AMS Clock, Alkmaar Weather, and Photos.',
+      'Home Screen of Jeremy Huchshorn (plotsklapps), Flutter & Dart developer from Alkmaar. Explore About, Projects, AMS Clock, Weather & Photos.',
   },
   {
     path: '/about',
     app: 'about',
     locked: false,
-    title: 'About Jeremy Huchshorn (plotsklapps) — Flutter & Dart Developer',
+    title: 'About Jeremy Huchshorn (plotsklapps) — Flutter Developer',
     description:
       'About Jeremy Huchshorn (plotsklapps), indie Flutter & Dart developer and app maker based in Alkmaar, The Netherlands.',
   },
@@ -40,15 +39,15 @@ const ROUTES: readonly RouteMeta[] = [
     path: '/projects',
     app: 'projects',
     locked: false,
-    title: 'Projects — GYMPLY, TRDLTOOL, TODAILY & PLOTSKLAPPS | Jeremy Huchshorn',
+    title: 'Projects — GYMPLY, TRDLTOOL & TODAILY | plotsklapps',
     description:
-      'Explore apps built by Jeremy Huchshorn (plotsklapps): GYMPLY workout tracker, TRDLTOOL utility app, TODAILY daily tasks & habits, and PLOTSKLAPPS.',
+      'Apps built by Jeremy Huchshorn (plotsklapps): GYMPLY workout tracker, TRDLTOOL utility app, TODAILY daily tasks & habits, and PLOTSKLAPPS.',
   },
   {
     path: '/photos',
     app: 'photos',
     locked: false,
-    title: 'Photos (@plotsklapps X Feed Gallery) — Jeremy Huchshorn',
+    title: 'Photos (@plotsklapps X Gallery) — Jeremy Huchshorn',
     description:
       'Apple Photos-style gallery of @plotsklapps posts and updates from Jeremy Huchshorn, synced live from X.',
   },
@@ -64,7 +63,7 @@ const ROUTES: readonly RouteMeta[] = [
     path: '/clock',
     app: 'clock',
     locked: false,
-    title: 'Alkmaar Clock, Alarms & Timer — Jeremy Huchshorn (plotsklapps)',
+    title: 'Alkmaar Clock & Alarms — Jeremy Huchshorn (plotsklapps)',
     description:
       'Live Europe/Amsterdam clock, Jeremy Huchshorn daily schedule alarms (GYMPLY, TRDLTOOL, TODAILY), and silent countdown timer.',
   },
