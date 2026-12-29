@@ -58,7 +58,7 @@ const ROUTES: readonly RouteMeta[] = [
     locked: false,
     title: 'Contact Jeremy Huchshorn (plotsklapps) — Messages',
     description:
-      'Get in touch with Jeremy Huchshorn (plotsklapps) via email (hello@plotsklapps.dev), X (@plotsklapps), or GitHub.',
+      'Get in touch with Jeremy Huchshorn (plotsklapps) via email (plotsklapps@gmail.com), X (@plotsklapps), or GitHub.',
   },
   {
     path: '/clock',

@@ -35,7 +35,7 @@ Instead of a traditional scrolling resume, **Plotsfolio** lets visitors interact
 - **Alkmaar Weather:** Live Alkmaar conditions, temperature, wind speed, and daily high/low from Open-Meteo.
 - **Projects (Reminders):** Highlights **GYMPLY**, **TRDLTOOL**, **TODAILY**, and **PLOTSKLAPPS**.
 - **Photos (X Feed Gallery):** Apple Photos gallery synced from `@plotsklapps` on X via GitHub Actions + Cloud Firestore (`plotsklapps-dev/x_posts`), with 100-post prefetch, infinite scroll lazy loading, and a fullscreen lightbox viewer.
-- **Messages:** iMessage-style contact app with direct links to `hello@plotsklapps.dev`, X, and GitHub.
+- **Messages:** iMessage-style contact app with direct links to `plotsklapps@gmail.com`, X, and GitHub.
 - **Notes:** Interactive Apple Notes app (split-view on iPad, list + editor on iPhone) where visitors can read, edit, or create notes.
 - **Calculator:** Dark-mode iOS Calculator with keyboard support.
 

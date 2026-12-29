@@ -1,5 +1,5 @@
 export const PORTFOLIO_LINKS = {
-  emailAddress: 'hello@plotsklapps.dev',
+  emailAddress: 'plotsklapps@gmail.com',
   x: 'https://x.com/plotsklapps',
   github: 'https://github.com/plotsklapps',
   instagram: 'https://instagram.com/gymply.app',

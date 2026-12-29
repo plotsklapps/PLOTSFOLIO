@@ -11,7 +11,7 @@ Plotsfolio (`https://plotsklapps.dev`) is a lightweight, zero-dependency HTML/CS
 - **Role:** Indie Flutter & Dart Developer, Mobile & Web App Maker
 - **Location:** Alkmaar, The Netherlands (Europe/Amsterdam)
 - **Website:** https://plotsklapps.dev
-- **Contact:** hello@plotsklapps.dev
+- **Contact:** plotsklapps@gmail.com
 - **Core Stack:** Flutter, Dart, Firebase (Hosting & Cloud Firestore), iOS, Android, Flutter Web, Signals, Motor physics animations, Cupertino UI
 
 ## Featured Projects

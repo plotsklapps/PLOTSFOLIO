@@ -14,7 +14,7 @@
 | Location | Alkmaar, North Holland, The Netherlands |
 | Timezone | Europe/Amsterdam (CET/CEST) |
 | Primary Website | https://plotsklapps.dev |
-| Email | hello@plotsklapps.dev |
+| Email | plotsklapps@gmail.com |
 | GitHub | https://github.com/plotsklapps |
 | X (Twitter) | https://x.com/plotsklapps |
 | Instagram (GYMPLY) | https://instagram.com/gymply.app |
@@ -64,7 +64,7 @@ Visitors unlock an iOS 26 Liquid Glass Lock Screen (via swipe, scroll, or tap) t
 - **Alkmaar Weather:** Live weather conditions, temperature, wind speed, and daily high/low in Alkmaar, Netherlands powered by Open-Meteo.
 - **Projects (Reminders):** Apple Reminders-style overview of GYMPLY, TRDLTOOL, TODAILY, and PLOTSKLAPPS.
 - **Photos (X Feed Gallery):** An Apple Photos-style gallery displaying Jeremy's `@plotsklapps` X posts synced via GitHub Actions and Cloud Firestore with lazy-loaded infinite scrolling.
-- **Messages:** iMessage-style contact interface linking directly to `hello@plotsklapps.dev`, X, and GitHub.
+- **Messages:** iMessage-style contact interface linking directly to `plotsklapps@gmail.com`, X, and GitHub.
 - **Notes:** Interactive Apple Notes app with pre-loaded developer notes where visitors can read, edit, or create new notes.
 - **Calculator:** Dark-mode iOS calculator powered by `math_expressions`.
 
@@ -92,4 +92,4 @@ Jeremy Huchshorn is the creator of **GYMPLY** (a clean Flutter workout & gym tra
 Jeremy specializes in cross-platform mobile and web development with **Flutter** and **Dart**, alongside Firebase, reactive state management, physics-driven animations, and Apple-inspired minimalist UI design.
 
 **How can I contact Jeremy Huchshorn?**
-Email `hello@plotsklapps.dev`, reach out on X (`https://x.com/plotsklapps`), inspect his code on GitHub (`https://github.com/plotsklapps`), or use the interactive Messages app on `https://plotsklapps.dev`.
+Email `plotsklapps@gmail.com`, reach out on X (`https://x.com/plotsklapps`), inspect his code on GitHub (`https://github.com/plotsklapps`), or use the interactive Messages app on `https://plotsklapps.dev`.
