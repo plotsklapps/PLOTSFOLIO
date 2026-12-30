@@ -24,7 +24,7 @@
 
 ## Biography
 
-Jeremy Huchshorn — known online as **plotsklapps** — is a Dutch indie app developer based in Alkmaar, The Netherlands, specializing in **Flutter** and **Dart** for iOS, Android, and Web. Alongside his work as a train dispatcher, Jeremy designs and builds fast, minimal, craft-focused apps that eliminate clutter and emphasize native-feeling motion and tactile UI design.
+Jeremy Huchshorn, known online as **plotsklapps**, is a Dutch indie app developer based in Alkmaar, The Netherlands. During his day job and night shifts, he works as a train dispatcher, using quiet hours on shift to code, tinker, and learn as a genuine hobby. Starting well before the AI boom, he specializes in **Flutter**, **Dart**, and **Nostr** with a strong focus on proper architecture, clean state management, speed, and DRY code. His apps and websites follow an old-school web philosophy: made by people, for people, with no cookies, no forced accounts, and no invasive tracking. Away from the keyboard, Jeremy enjoys a busy family life with his wife (an entrepreneur running her own dance school) and two kids, early gym sessions, a good glass of whisky, and testing new gadgets and software early.
 
 ---
 
