@@ -6,7 +6,7 @@ import {
 import { sAlkmaarTime } from '../state/alkmaarTime';
 import { sAlkmaarWeather } from '../state/alkmaarWeather';
 import { trackEvent } from '../state/analytics';
-import { sActiveApp, type ActiveApp } from '../state/store';
+import { sActiveApp, sFocusGymply, type ActiveApp } from '../state/store';
 import { APP_ICONS, ICONS, weatherIconSvg } from './icons';
 
 function buildAmsClockSvg(): string {
@@ -129,6 +129,12 @@ export function mountHomeScreen(container: HTMLElement): void {
           </button>
 
           <div class="home-socials">
+            <button type="button" class="app-tile" data-open-gymply aria-label="Open GYMPLY project">
+              <span class="app-squircle app-squircle--gymply">
+                <img src="/gymply/icon.png" alt="GYMPLY app icon" width="64" height="64" />
+              </span>
+              <span class="app-label">GYMPLY.</span>
+            </button>
             <a class="app-tile" href="${PORTFOLIO_LINKS.x}" target="_blank" rel="me noopener noreferrer" data-track-url="${PORTFOLIO_LINKS.x}" aria-label="Open X @plotsklapps">
               <span class="app-squircle">${APP_ICONS.x}</span>
               <span class="app-label">X</span>
@@ -201,6 +207,13 @@ export function mountHomeScreen(container: HTMLElement): void {
 
   container.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;
+    if (target.closest('[data-open-gymply]')) {
+      trackEvent('gymply_home_icon_tap');
+      sFocusGymply.value = true;
+      sActiveApp.value = 'projects';
+      return;
+    }
+
     const appBtn = target.closest<HTMLElement>('[data-open-app]');
     if (appBtn) {
       const app = appBtn.dataset.openApp as ActiveApp;

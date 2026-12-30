@@ -1,5 +1,6 @@
 import { GYMPLY_SHOWCASE, PORTFOLIO_PROJECTS } from '../../data/portfolio';
 import { trackEvent } from '../../state/analytics';
+import { sFocusGymply } from '../../state/store';
 import { ICONS } from '../icons';
 import { createAppHeader } from './appHost';
 
@@ -247,7 +248,24 @@ export function mountProjectsApp(root: HTMLElement): () => void {
   wrap.append(body, zoomModal);
   root.append(wrap);
 
+  // If opened from the Home Screen GYMPLY. icon, scroll cleanly to top and
+  // trigger a crisp spotlight focus highlight on the GYMPLY hero card.
+  const triggerGymplyFocus = (): void => {
+    if (!sFocusGymply.value) return;
+    sFocusGymply.value = false;
+    body.scrollTop = 0;
+    const hero = body.querySelector<HTMLElement>('.gymply-hero');
+    if (hero) {
+      hero.classList.remove('is-focused');
+      void hero.offsetWidth;
+      hero.classList.add('is-focused');
+    }
+  };
+  triggerGymplyFocus();
+  const unsubFocus = sFocusGymply.subscribe(triggerGymplyFocus);
+
   return () => {
+    unsubFocus();
     window.removeEventListener('keydown', onKeyDown, true);
   };
 }

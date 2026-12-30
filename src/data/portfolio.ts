@@ -79,16 +79,16 @@ export const GYMPLY_SHOWCASE: GymplyShowcase = {
       url: PORTFOLIO_LINKS.gymplyGooglePlay,
     },
     {
-      id: 'pwa',
-      alt: 'Open GYMPLY in your browser — Launch web app',
-      badgeSrc: '/gymply/badge-pwa.png',
-      url: PORTFOLIO_LINKS.gymplyPwa,
-    },
-    {
       id: 'github',
-      alt: 'Get GYMPLY source and APK on GitHub',
+      alt: 'Get GYMPLY on GitHub',
       badgeSrc: '/gymply/badge-github.png',
       url: PORTFOLIO_LINKS.gymplyRepo,
+    },
+    {
+      id: 'pwa',
+      alt: 'Launch GYMPLY as a PWA Web App',
+      badgeSrc: '/gymply/badge-pwa.png',
+      url: PORTFOLIO_LINKS.gymplyPwa,
     },
   ],
   websiteUrl: PORTFOLIO_LINKS.gymply,

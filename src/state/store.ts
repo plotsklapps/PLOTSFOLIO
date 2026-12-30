@@ -64,3 +64,4 @@ export const sFormFactor = new Store<DeviceFormFactor>(
 export const sNotes = new Store<PortfolioNote[]>([...INITIAL_NOTES]);
 export const sAlarms = new Store<ClockAlarm[]>([...INITIAL_ALARMS]);
 export const sMessages = new Store<ChatMessage[]>([...INITIAL_MESSAGES]);
+export const sFocusGymply = new Store<boolean>(false);
