@@ -498,42 +498,26 @@
   text-overflow: ellipsis;
 }
 
-/* 4-platform official dark store badge grid */
+/* 4-platform bare official store badges (no extra card wrapper) */
 .gymply-stores {
-  margin-top: 15px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
-.device-frame--ipad .gymply-stores {
-  grid-template-columns: repeat(4, 1fr);
-}
-
 .gymply-badge-link {
-  height: 44px;
-  padding: 2px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #000000;
-  transition:
-    border-color 160ms ease,
-    transform 150ms var(--spring-snappy),
-    box-shadow 160ms ease;
-}
-
-.device-frame--ipad .gymply-badge-link {
-  height: 48px;
+  line-height: 0;
+  transition: transform 150ms var(--spring-snappy), opacity 150ms ease;
 }
 
 .gymply-badge-link:hover {
-  border-color: rgba(252, 176, 117, 0.52);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  opacity: 0.92;
 }
 
 .gymply-badge-link:active {
@@ -541,12 +525,13 @@
 }
 
 .gymply-badge-img {
-  max-width: 100%;
-  max-height: 100%;
+  height: 40px;
   width: auto;
-  height: 100%;
-  object-fit: contain;
   display: block;
+}
+
+.device-frame--ipad .gymply-badge-img {
+  height: 42px;
 }
 
 .gymply-footer-links {
