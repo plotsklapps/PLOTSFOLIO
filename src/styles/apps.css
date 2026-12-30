@@ -269,6 +269,406 @@
   display: inline-flex;
 }
 
+/* GYMPLY Apple App Store–style Featured Spotlight Hero */
+.gymply-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #171412 0%, #0d0c0c 58%, #151210 100%);
+  border: 1px solid rgba(252, 176, 117, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(252, 176, 117, 0.2),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.gymply-hero-glow {
+  position: absolute;
+  top: -70px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(252, 176, 117, 0.24) 0%,
+    rgba(252, 176, 117, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.gymply-eyebrow-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gymply-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: #fcb075;
+}
+
+.gymply-live-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(48, 209, 88, 0.16);
+  border: 1px solid rgba(48, 209, 88, 0.32);
+  color: #4ce072;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.gymply-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gymply-app-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  border: 1px solid rgba(252, 176, 117, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.gymply-title-block {
+  flex: 1;
+  min-width: 150px;
+}
+
+.gymply-wordmark {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #fcb075;
+  line-height: 1.05;
+}
+
+.gymply-headline {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--white-90);
+}
+
+.gymply-get-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fcb075;
+  color: #0b0a09;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 150ms var(--spring-snappy), filter 150ms ease;
+}
+
+.gymply-get-btn:hover {
+  filter: brightness(1.06);
+}
+
+.gymply-get-btn:active {
+  transform: scale(0.95);
+}
+
+.gymply-get-ext {
+  width: 13px;
+  height: 13px;
+  display: inline-flex;
+}
+
+.gymply-pitch {
+  position: relative;
+  margin: 13px 0 0;
+  font-size: 13.2px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.gymply-pills {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gymply-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(252, 176, 117, 0.12);
+  border: 1px solid rgba(252, 176, 117, 0.24);
+  color: #ffd5b3;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Swipeable screenshot strip on iPhone, crisp 3-up gallery on iPad */
+.gymply-screens {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.gymply-screens::-webkit-scrollbar {
+  display: none;
+}
+
+.device-frame--ipad .gymply-screens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: visible;
+}
+
+.gymply-shot-card {
+  flex: 0 0 162px;
+  scroll-snap-align: start;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #070707;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 180ms var(--spring-snappy), border-color 180ms ease;
+}
+
+.device-frame--ipad .gymply-shot-card {
+  flex: none;
+}
+
+.gymply-shot-card:hover {
+  border-color: rgba(252, 176, 117, 0.5);
+  transform: translateY(-2px);
+}
+
+.gymply-shot-card:active {
+  transform: scale(0.97);
+}
+
+.gymply-shot-card img {
+  width: 100%;
+  aspect-ratio: 9 / 17.5;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.gymply-shot-cap {
+  padding: 7px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4-platform download grid (App Store, Google Play, PWA, GitHub APK) */
+.gymply-stores {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.device-frame--ipad .gymply-stores {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gymply-store-btn {
+  padding: 10px 11px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 150ms var(--spring-snappy);
+}
+
+.gymply-store-btn:hover {
+  background: rgba(252, 176, 117, 0.14);
+  border-color: rgba(252, 176, 117, 0.42);
+}
+
+.gymply-store-btn:active {
+  transform: scale(0.96);
+}
+
+.gymply-store-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #fcb075;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gymply-store-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gymply-store-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gymply-store-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+}
+
+.gymply-store-sub {
+  font-size: 10.5px;
+  color: var(--white-60);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gymply-footer-links {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--white-60);
+}
+
+.gymply-footer-links a {
+  color: #fcb075;
+  font-weight: 600;
+}
+
+.gymply-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.proj-section-label {
+  margin: 22px 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: var(--white-50);
+}
+
+/* Fullscreen zoom preview modal inside Projects */
+.gymply-zoom-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: rgba(5, 5, 7, 0.95);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+  transition:
+    transform 240ms var(--spring-snappy),
+    opacity 180ms ease;
+}
+
+.gymply-zoom-modal.is-open {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.gymply-zoom-top {
+  padding: 54px 18px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.device-frame--ipad .gymply-zoom-top {
+  padding: 40px 26px 10px;
+}
+
+.gymply-zoom-cap {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fcb075;
+}
+
+.gymply-zoom-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  color: var(--white);
+}
+
+.gymply-zoom-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.gymply-zoom-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 6px 48px;
+}
+
+.gymply-zoom-img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 18px;
+  object-fit: contain;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.gymply-zoom-cta-row {
+  padding: 12px 18px 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.gymply-zoom-cta {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #fcb075;
+  color: #0b0a09;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 /* ---------------- Weather App ---------------- */
 
 .weather-app-body {

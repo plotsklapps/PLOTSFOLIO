@@ -16,7 +16,7 @@ Plotsfolio (`https://plotsklapps.dev`) is a lightweight, zero-dependency HTML/CS
 
 ## Featured Projects
 
-- [GYMPLY](https://gymply.org): Clean, distraction-free workout & gym tracker built in Flutter for logging sets, tracking progress, and staying consistent in the gym. Instagram: https://instagram.com/gymply.app
+- [GYMPLY](https://gymply.org): Flagship 100% free, ad-free, open-source offline workout tracker built in Flutter with 4,000+ exercises, iOS Live Activities, and muscle heatmaps. Live on [App Store](https://apps.apple.com/app/id6838297970), [Google Play](https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply), [Web PWA (gymply.app)](https://gymply.app), and [GitHub APK](https://github.com/plotsklapps/GYMPLY/releases/latest/download/gymply.apk). Instagram: https://instagram.com/gymply.app
 - **TRDLTOOL**: Smart everyday utility app built with Flutter & Dart to streamline repetitive daily workflows with zero clutter.
 - **TODAILY**: Minimal daily tasks & habit tracker designed around calm focus without overwhelming backlogs.
 - [PLOTSKLAPPS](https://plotsklapps.dev): Indie Flutter studio, open-source experiments, and interactive iOS/iPadOS web portfolio.

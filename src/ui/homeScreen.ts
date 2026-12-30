@@ -74,6 +74,7 @@ export function mountHomeScreen(container: HTMLElement): void {
       <div class="proj-row">
         <span class="proj-ring" style="border-color:${p.accent}"></span>
         <span class="proj-name">${p.name}</span>
+        ${p.status === 'Featured' ? '<span class="proj-featured-pill">★ App</span>' : ''}
         <span class="proj-tag">${p.tagline}</span>
       </div>
     `,

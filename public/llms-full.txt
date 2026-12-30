@@ -30,12 +30,16 @@ Jeremy Huchshorn — known online as **plotsklapps** — is a Dutch indie app de
 
 ## Projects Built by Jeremy Huchshorn (`plotsklapps`)
 
-### 1. GYMPLY (Active)
-- **Category:** Fitness / Workout & Gym Tracker
-- **Tech:** Flutter, Dart
+### 1. GYMPLY. (Flagship · Live on 4 Platforms)
+- **Category:** Fitness / Offline Workout & Gym Tracker
+- **Tech:** Flutter, Dart (Open Source GPL-3.0)
 - **Website:** https://gymply.org
+- **Web PWA:** https://gymply.app
+- **Apple App Store:** https://apps.apple.com/app/id6838297970
+- **Google Play:** https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply
+- **GitHub (Source & APK):** https://github.com/plotsklapps/GYMPLY
 - **Instagram:** https://instagram.com/gymply.app
-- **Overview:** A clean, distraction-free workout and gym tracker built in Flutter for logging sets, tracking strength progress, and staying consistent in the gym without bloated menus or ads.
+- **Overview:** Jeremy Huchshorn's flagship long-term indie app — 100% free, 0% ads, no account required, and 100% offline with 4,000+ exercises, gym-floor big-button logging, iOS Live Activities & Dynamic Island timers, muscle activation heatmaps, GYMPLY Wrapped stats, and optional iCloud/Google Drive sync & Nostr feed.
 
 ### 2. TRDLTOOL (In Progress)
 - **Category:** Productivity / Everyday Utility

@@ -4,7 +4,96 @@ export const PORTFOLIO_LINKS = {
   github: 'https://github.com/plotsklapps',
   instagram: 'https://instagram.com/gymply.app',
   gymply: 'https://gymply.org',
+  gymplyPwa: 'https://gymply.app',
+  gymplyAppStore: 'https://apps.apple.com/app/id6838297970',
+  gymplyGooglePlay:
+    'https://play.google.com/store/apps/details?id=dev.plotsklapps.gymply',
+  gymplyApk:
+    'https://github.com/plotsklapps/GYMPLY/releases/latest/download/gymply.apk',
+  gymplyRepo: 'https://github.com/plotsklapps/GYMPLY',
 } as const;
+
+export interface GymplyShowcase {
+  name: string;
+  eyebrow: string;
+  headline: string;
+  pitch: string;
+  iconSrc: string;
+  highlights: readonly string[];
+  screenshots: readonly { src: string; alt: string; caption: string }[];
+  platforms: readonly {
+    id: 'ios' | 'android' | 'pwa' | 'apk';
+    label: string;
+    sublabel: string;
+    url: string;
+  }[];
+  websiteUrl: string;
+  repoUrl: string;
+}
+
+export const GYMPLY_SHOWCASE: GymplyShowcase = {
+  name: 'GYMPLY.',
+  eyebrow: 'FEATURED FLAGSHIP APP',
+  headline: '100% Free · 0% Ads · Offline Workout Tracker',
+  pitch:
+    'Tired of bloated gym apps begging for subscriptions and accounts? ' +
+    'Built from scratch in Flutter as my long-term passion project — fast, ' +
+    'completely private, and 100% offline with 4,000+ exercises, iOS Live ' +
+    'Activities, muscle activation heatmaps, and zero tracking.',
+  iconSrc: '/gymply/icon.png',
+  highlights: [
+    '4,000+ Exercises',
+    '100% Offline',
+    'iOS Live Activities',
+    'Muscle Heatmaps',
+    'Open Source',
+  ],
+  screenshots: [
+    {
+      src: '/gymply/screen-1.jpg',
+      alt: 'GYMPLY workout timer, yearly consistency dots, and muscle activation heatmap',
+      caption: 'Timer focused · Muscle heatmap',
+    },
+    {
+      src: '/gymply/screen-2.jpg',
+      alt: 'GYMPLY library with 4,000+ offline exercises, muscle filters, and visuals',
+      caption: '4,000+ offline exercises',
+    },
+    {
+      src: '/gymply/screen-3.jpg',
+      alt: 'GYMPLY big button gym-floor interface for fast weight and rep logging',
+      caption: 'Big button gym-floor UI',
+    },
+  ],
+  platforms: [
+    {
+      id: 'ios',
+      label: 'App Store',
+      sublabel: 'iOS & iPadOS',
+      url: PORTFOLIO_LINKS.gymplyAppStore,
+    },
+    {
+      id: 'android',
+      label: 'Google Play',
+      sublabel: 'Android',
+      url: PORTFOLIO_LINKS.gymplyGooglePlay,
+    },
+    {
+      id: 'pwa',
+      label: 'Web PWA',
+      sublabel: 'gymply.app',
+      url: PORTFOLIO_LINKS.gymplyPwa,
+    },
+    {
+      id: 'apk',
+      label: 'GitHub APK',
+      sublabel: 'Direct download',
+      url: PORTFOLIO_LINKS.gymplyApk,
+    },
+  ],
+  websiteUrl: PORTFOLIO_LINKS.gymply,
+  repoUrl: PORTFOLIO_LINKS.gymplyRepo,
+};
 
 export interface ProfileEntry {
   shortTag: string;
@@ -65,12 +154,12 @@ export interface PortfolioProject {
 export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
   {
     name: 'GYMPLY',
-    tagline: 'Clean workout & gym tracker',
+    tagline: 'Free offline workout tracker · iOS, Android & Web',
     description:
-      'A focused, distraction-free fitness companion built in Flutter for logging sets, tracking progress, and staying consistent in the gym. Follow @gymply.app on Instagram.',
-    accent: 'var(--apple-orange)',
-    accentTint: 'rgba(255, 159, 10, 0.18)',
-    status: 'Active',
+      'A 100% free, ad-free, open-source offline workout tracker built in Flutter with 4,000+ exercises, Live Activities, and muscle heatmaps. Live on App Store, Google Play, GitHub APK & gymply.app.',
+    accent: '#FCB075',
+    accentTint: 'rgba(252, 176, 117, 0.18)',
+    status: 'Featured',
     url: PORTFOLIO_LINKS.gymply,
   },
   {
