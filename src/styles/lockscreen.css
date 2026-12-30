@@ -55,21 +55,32 @@
 
 .lock-owner-pill {
   margin-top: 14px;
-  padding: 5px 12px;
-  border-radius: 16px;
+  padding: 5px 12px 5px 7px;
+  border-radius: 18px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 12px;
   font-weight: 500;
   color: var(--white-90);
 }
 
-.lock-owner-icon {
-  width: 11.5px;
-  height: 11.5px;
+.lock-owner-brand {
   display: inline-flex;
-  opacity: 0.85;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: rgba(244, 246, 250, 0.94);
+}
+
+.lock-owner-brand img {
+  height: 11px;
+  width: auto;
+  display: block;
+}
+
+.lock-owner-dot {
+  opacity: 0.55;
 }
 
 .lock-spacer {
@@ -118,8 +129,17 @@
   height: 18px;
 }
 
-.lock-notif-icon--blue {
-  background: var(--apple-blue);
+.lock-notif-icon--brand {
+  background: linear-gradient(145deg, #f7f8fb, #e5e9f0);
+  padding: 5px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.lock-notif-icon--brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .lock-notif-icon--green {

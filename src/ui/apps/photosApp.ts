@@ -201,7 +201,7 @@ export function mountPhotosApp(root: HTMLElement): () => void {
             ? `<img class="lb-image" src="${escapeHtml(post.coverImageUrl)}" alt="${escapeHtml(post.text.slice(0, 120) || '@plotsklapps post')}" />`
             : `<article class="lb-text-card">
                  <div class="lb-text-head">
-                   <span class="lb-avatar">P</span>
+                   <span class="lb-avatar"><img src="/brand/icon-p.png" alt="plotsklapps icon" /></span>
                    <div>
                      <div class="lb-name">Jeremy Huchshorn</div>
                      <div class="lb-handle">@${escapeHtml(post.authorHandle)}</div>

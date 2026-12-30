@@ -22,9 +22,25 @@ export function mountAboutApp(root: HTMLElement): () => void {
   body.className = 'app-scroll info-body';
   body.innerHTML = `
     <div class="info-inner">
-      <div class="about-date" data-about-date></div>
-      <h1 class="about-name">${hero.title}</h1>
-      <p class="about-sub">${hero.detail}</p>
+      <div class="about-brand-banner">
+        <img
+          class="about-brand-logo"
+          src="/brand/logo-horizontal.png"
+          alt="plotsklapps official logo"
+        />
+      </div>
+
+      <div class="about-hero-row">
+        <div class="about-avatar" aria-hidden="true">
+          <img src="/brand/icon-p.png" alt="" width="40" height="40" />
+        </div>
+        <div class="about-hero-copy">
+          <div class="about-date" data-about-date></div>
+          <h1 class="about-name">${hero.title}</h1>
+          <p class="about-sub">${hero.detail}</p>
+        </div>
+      </div>
+
       <div class="info-card-list">
         ${detailEntries
           .map((e) => {

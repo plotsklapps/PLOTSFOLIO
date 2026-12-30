@@ -90,7 +90,9 @@ export function mountHomeScreen(container: HTMLElement): void {
               <div class="cal-weekday" data-cal-weekday></div>
               <div class="cal-day" data-cal-day></div>
               <div class="cal-footer">
-                <div class="cal-footer-label">ABOUT ME</div>
+                <div class="cal-brand-badge">
+                  <img src="/brand/logo-vertical.png" alt="plotsklapps logo" />
+                </div>
                 <div class="cal-footer-city">Alkmaar, NL</div>
               </div>
             </div>

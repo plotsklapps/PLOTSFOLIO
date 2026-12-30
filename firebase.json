@@ -59,7 +59,7 @@
         ]
       },
       {
-        "source": "/gymply/**",
+        "source": "/{gymply,brand}/**",
         "headers": [
           {
             "key": "Cache-Control",

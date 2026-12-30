@@ -26,7 +26,10 @@ export function mountLockScreen(container: HTMLElement): void {
         <div class="lock-date" data-lock-date></div>
         <div class="lock-clock-wrap" data-lock-clock></div>
         <div class="liquid-glass lock-owner-pill">
-          <span class="lock-owner-icon">${ICONS.lock}</span>
+          <span class="lock-owner-brand" aria-hidden="true">
+            <img src="/brand/logo-horizontal.png" alt="" />
+          </span>
+          <span class="lock-owner-dot" aria-hidden="true">·</span>
           <span class="lock-owner-text" data-lock-owner></span>
         </div>
       </div>
@@ -35,7 +38,9 @@ export function mountLockScreen(container: HTMLElement): void {
 
       <div class="lock-notifications">
         <button type="button" class="liquid-glass lock-notif" data-unlock="notification">
-          <span class="lock-notif-icon lock-notif-icon--blue">${ICONS.sparkles}</span>
+          <span class="lock-notif-icon lock-notif-icon--brand">
+            <img src="/brand/icon-p.png" alt="plotsklapps icon" width="24" height="24" />
+          </span>
           <span class="lock-notif-body">
             <span class="lock-notif-head">
               <span class="lock-notif-app">PLOTSKLAPPS PORTFOLIO</span>

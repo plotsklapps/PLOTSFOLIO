@@ -20,7 +20,7 @@ export function mountMessagesApp(root: HTMLElement): () => void {
   const subBanner = document.createElement('div');
   subBanner.className = 'msg-banner';
   subBanner.innerHTML = `
-    <span class="msg-avatar">JH</span>
+    <span class="msg-avatar"><img src="/brand/icon-p.png" alt="plotsklapps icon" /></span>
     <span class="msg-handle">plotsklapps · Alkmaar, NL</span>
   `;
 
