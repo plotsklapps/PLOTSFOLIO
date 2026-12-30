@@ -38,10 +38,6 @@ export const ICONS = {
   heart: `<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M9 15.8 7.8 14.7C3.7 11 1.2 8.7 1.2 5.9A3.8 3.8 0 0 1 5 2.1c1.3 0 2.5.6 3.3 1.6L9 4.5l.7-.8A4.2 4.2 0 0 1 13 2.1a3.8 3.8 0 0 1 3.8 3.8c0 2.8-2.5 5.1-6.6 8.8L9 15.8Z"/></svg>`,
   repost: `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 15.5 5 13 7.5M2.5 9V7.5A2.5 2.5 0 0 1 5 5h10.5M5 15.5 2.5 13 5 10.5M15.5 9v1.5A2.5 2.5 0 0 1 13 13H2.5"/></svg>`,
   chevronRight: `<svg viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l8.5 9L3 20"/></svg>`,
-  apple: `<svg viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M15.5 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-2-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8 1.5 0 2 .8 3.3.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0-.1-2.9-1.1-2.9-3.9ZM13 5.1c.7-.9 1.2-2.1 1.1-3.3-1 .1-2.3.7-3 1.6-.6.7-1.2 2-1.1 3.1 1.2.1 2.3-.6 3-1.4Z"/></svg>`,
-  playStore: `<svg viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M1.6 1.3A1.5 1.5 0 0 0 1 2.5v17c0 .5.2.9.6 1.2l9.4-9.7-9.4-9.7Zm10.7 10.9-2.1 2.2 6.8 3.9c.9.5 1.7-.1 1.7-.8 0-.4-.2-.8-.7-1.1l-5.7-4.2Zm0-2.4 5.7-4.2c.5-.3.7-.7.7-1.1 0-.7-.8-1.3-1.7-.8l-6.8 3.9 2.1 2.2Z"/></svg>`,
-  globe: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2.4 10h15.2M10 2a12 12 0 0 1 0 16M10 2a12 12 0 0 0 0 16"/></svg>`,
-  download: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0-3.8-3.8M10 13l3.8-3.8M3.5 16.5h13"/></svg>`,
   close: `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>`,
 } as const;
 

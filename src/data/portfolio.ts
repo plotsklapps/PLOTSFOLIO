@@ -22,13 +22,13 @@ export interface GymplyShowcase {
   highlights: readonly string[];
   screenshots: readonly { src: string; alt: string; caption: string }[];
   platforms: readonly {
-    id: 'ios' | 'android' | 'pwa' | 'apk';
-    label: string;
-    sublabel: string;
+    id: 'ios' | 'android' | 'pwa' | 'github';
+    alt: string;
+    badgeSrc: string;
     url: string;
   }[];
   websiteUrl: string;
-  repoUrl: string;
+  apkUrl: string;
 }
 
 export const GYMPLY_SHOWCASE: GymplyShowcase = {
@@ -68,31 +68,31 @@ export const GYMPLY_SHOWCASE: GymplyShowcase = {
   platforms: [
     {
       id: 'ios',
-      label: 'App Store',
-      sublabel: 'iOS & iPadOS',
+      alt: 'Download GYMPLY on the App Store',
+      badgeSrc: '/gymply/badge-appstore.png',
       url: PORTFOLIO_LINKS.gymplyAppStore,
     },
     {
       id: 'android',
-      label: 'Google Play',
-      sublabel: 'Android',
+      alt: 'Get GYMPLY on Google Play',
+      badgeSrc: '/gymply/badge-googleplay.png',
       url: PORTFOLIO_LINKS.gymplyGooglePlay,
     },
     {
       id: 'pwa',
-      label: 'Web PWA',
-      sublabel: 'gymply.app',
+      alt: 'Open GYMPLY in your browser — Launch web app',
+      badgeSrc: '/gymply/badge-pwa.png',
       url: PORTFOLIO_LINKS.gymplyPwa,
     },
     {
-      id: 'apk',
-      label: 'GitHub APK',
-      sublabel: 'Direct download',
-      url: PORTFOLIO_LINKS.gymplyApk,
+      id: 'github',
+      alt: 'Get GYMPLY source and APK on GitHub',
+      badgeSrc: '/gymply/badge-github.png',
+      url: PORTFOLIO_LINKS.gymplyRepo,
     },
   ],
   websiteUrl: PORTFOLIO_LINKS.gymply,
-  repoUrl: PORTFOLIO_LINKS.gymplyRepo,
+  apkUrl: PORTFOLIO_LINKS.gymplyApk,
 };
 
 export interface ProfileEntry {

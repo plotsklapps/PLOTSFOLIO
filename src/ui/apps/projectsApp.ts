@@ -3,19 +3,6 @@ import { trackEvent } from '../../state/analytics';
 import { ICONS } from '../icons';
 import { createAppHeader } from './appHost';
 
-function platformIcon(id: 'ios' | 'android' | 'pwa' | 'apk'): string {
-  switch (id) {
-    case 'ios':
-      return ICONS.apple;
-    case 'android':
-      return ICONS.playStore;
-    case 'pwa':
-      return ICONS.globe;
-    case 'apk':
-      return ICONS.download;
-  }
-}
-
 export function mountProjectsApp(root: HTMLElement): () => void {
   const wrap = document.createElement('div');
   wrap.className = 'app-screen app-screen--dark';
@@ -100,17 +87,19 @@ export function mountProjectsApp(root: HTMLElement): () => void {
             .map(
               (plat) => `
                 <a
-                  class="gymply-store-btn"
+                  class="gymply-badge-link"
                   href="${plat.url}"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track-url="${plat.url}"
+                  aria-label="${plat.alt}"
                 >
-                  <span class="gymply-store-icon">${platformIcon(plat.id)}</span>
-                  <span class="gymply-store-copy">
-                    <span class="gymply-store-label">${plat.label}</span>
-                    <span class="gymply-store-sub">${plat.sublabel}</span>
-                  </span>
+                  <img
+                    class="gymply-badge-img"
+                    src="${plat.badgeSrc}"
+                    alt="${plat.alt}"
+                    decoding="async"
+                  />
                 </a>
               `,
             )
@@ -119,12 +108,12 @@ export function mountProjectsApp(root: HTMLElement): () => void {
 
         <div class="gymply-footer-links">
           <a
-            href="${g.repoUrl}"
+            href="${g.apkUrl}"
             target="_blank"
             rel="noopener noreferrer"
-            data-track-url="${g.repoUrl}"
+            data-track-url="${g.apkUrl}"
           >
-            Open Source on GitHub
+            Direct Android APK
           </a>
           <span aria-hidden="true">·</span>
           <a
